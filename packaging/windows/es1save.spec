@@ -42,7 +42,9 @@ editor = Analysis(
             'module-versions': {'Gtk': '4.0', 'Gdk': '4.0', 'Adw': '1'},
             'icons': ['Adwaita'],
             'themes': ['Adwaita'],
-            'languages': ['en'],
+            # GTK's and libadwaita's own text, such as the buttons of a dialog, in each language
+            # that the editor has a translation for
+            'languages': ['en', 'de', 'es', 'fr', 'it', 'ja', 'ko', 'pl', 'pt_BR', 'ru', 'zh_CN', 'zh_TW'],
         },
     },
     # the modules go in the folder as .pyc files rather than into base_library.zip: mod sites
