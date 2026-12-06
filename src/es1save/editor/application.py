@@ -21,7 +21,7 @@ import threading
 
 import gi
 
-from .. import gamepaths
+from .. import gamepaths, gametexts
 from ..gamedata import GameData
 from . import APP_ID, config, icons
 from .gtk import Gdk, Gio, GLib, Gtk
@@ -129,6 +129,7 @@ class EditorApp(Gtk.Application):
         adwaita = use_libadwaita()
         apply_theme()
         game = GameData.load(self.game_data)
+        game.set_language(language())
         window = EditorWindow(self, game, icons.IconStore(icons.find_icons(self.icons_dir)))
         window.command_line = {
             option for option, given in (('--game-data', self.game_data), ('--icons', self.icons_dir)) if given
@@ -186,6 +187,7 @@ class EditorApp(Gtk.Application):
 
         def finish(game: GameData | None, icons_dir: str | None, errors: list[str]) -> bool:
             if game is not None:
+                game.set_language(language())
                 window.game = game
             if icons_dir:
                 window.icons = icons.IconStore(icons_dir)
@@ -221,3 +223,9 @@ class EditorApp(Gtk.Application):
         texture.save_to_png(self.screenshot)
         self.quit()
         return False
+
+
+def language() -> str:
+    """The language of the game's texts: the one chosen in the settings, else the one the
+    game uses."""
+    return config.language() or gametexts.game_language(find_game())

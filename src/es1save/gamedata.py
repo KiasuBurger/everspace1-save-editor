@@ -24,7 +24,8 @@ All of it comes from the installed game. GameData.build reads it from the .pak f
     Blueprints/Equipment, Pickups the default object of each item's blueprint: its name,
                                   description, category, icon, and the mods that fit it
                                   and the code that calculates its attributes (classes)
-    Localization/BaseGame_ShortTexts  the names of the attributes and how to show them
+    Localization/BaseGame_ShortTexts  the texts of the game in each of its languages (see
+                                  gametexts.py)
     Blueprints/Ships, Framework   the starting loadouts and the default slot counts of each
                                   player ship (see read_loadouts)
 
@@ -39,13 +40,13 @@ import io
 import json
 import os
 import re
-import struct
 from collections.abc import Callable
 from typing import Any
 
-from . import gameicons, gamepaths, kismet, pak, uasset
+from . import gameicons, gamepaths, gametexts, kismet, pak, uasset
+from .gametexts import parse_locres  # noqa: F401 (kept here for the tools that import it from here)
 
-FORMAT = 9  # of the cache file. A cache of another format is built again.
+FORMAT = 10  # of the cache file. A cache of another format is built again.
 CONTENT = 'RSG/Content/'
 SHIPS = ['Colonial Interceptor', 'Colonial Scout', 'Colonial Gunship', 'Colonial Sentinel']
 # The icons of the ships, in the order of SHIPS, from the hall of fame. The game's data does not
@@ -84,6 +85,11 @@ def _source(text: Any) -> str:
     if isinstance(text, tuple):
         return str(text[2])
     return text if isinstance(text, str) else ''
+
+
+def _text_keys(**texts: Any) -> dict[str, list[str]]:
+    """{field: [namespace, key]} of the localised texts among text values from uasset."""
+    return {field: [str(t[0]), str(t[1])] for field, t in texts.items() if isinstance(t, tuple) and t[1]}
 
 
 def _enum_value(value: Any) -> str:
@@ -367,55 +373,6 @@ def class_entry(asset: uasset.Asset, values: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def parse_locres(data: bytes) -> dict[str, dict[str, str]]:
-    """The texts of a .locres file (version 0 or 1), as {namespace: {key: text}}."""
-    p = 0
-
-    def string() -> str:
-        nonlocal p
-        (n,) = struct.unpack_from('<i', data, p)
-        p += 4
-        if n < 0:
-            text = data[p : p - 2 * n].decode('utf-16-le')
-            p -= 2 * n
-        else:
-            text = data[p : p + n].decode('latin-1')
-            p += n
-        return text.rstrip('\0')
-
-    p = 16  # the magic GUID
-    version = data[p]
-    p += 1
-    if version > 1:
-        raise ValueError('a .locres of version %d' % version)
-    (strings_at,) = struct.unpack_from('<q', data, p)
-    p += 8
-    keys_at = p
-    p = strings_at
-    (count,) = struct.unpack_from('<i', data, p)
-    p += 4
-    strings = [string() for _ in range(count)]
-    p = keys_at
-    out: dict[str, dict[str, str]] = {}
-    (namespaces,) = struct.unpack_from('<I', data, p)
-    p += 4
-    for _ in range(namespaces):
-        namespace = string()
-        (keys,) = struct.unpack_from('<I', data, p)
-        p += 4
-        for _ in range(keys):
-            key = string()
-            p += 4  # the hash of the source string
-            (index,) = struct.unpack_from('<i', data, p)
-            p += 4
-            out.setdefault(namespace, {})[key] = strings[index]
-    return out
-
-
-# the namespaces of the texts that the editor keeps
-TEXT_NAMESPACES = ('GetShipClassName', 'EquipmentInfo')
-
-
 def _kind_from_parents(path: str, blueprints: dict[str, dict[str, Any]], listed: dict[str, dict[str, Any]]) -> str:
     """The kind of an item that EquipmentData.csv does not list: that of the nearest parent it
     does list, or else a guess from the folder."""
@@ -446,16 +403,68 @@ class GameData:
         self.glyphs: list[dict[str, Any]] = data.get('glyphs', [])
         self.source: dict[str, Any] = data.get('source', {})
         self.classes: dict[str, dict[str, Any]] = data.get('classes', {})
-        self.texts: dict[str, dict[str, str]] = data.get('texts', {})
+        self.texts: dict[str, gametexts.Strings] = data.get('texts', {})
         self.loadouts: list[list[list[dict[str, Any]]]] = data.get('loadouts', [])
         self.slot_counts: list[dict[str, int]] = data.get('slot_counts', [])
         self.perk_by_id = {p['id']: p for p in self.perks}
         self.glyph_by_id = {g['id']: g for g in self.glyphs}
+        self.tr = gametexts.Texts(self.texts)
+        # (entry, field, English text) of each text that set_language() translates
+        self._english = [
+            (entry, field, entry[field])
+            for entries, fields in (
+                (self.equipment.values(), ('name', 'description')),
+                (self.resources.values(), ('name',)),
+                (self.perks, ('name', 'description', 'group')),
+                (self.glyphs, ('name', 'positive', 'negative')),
+            )
+            for entry in entries
+            for field in fields
+            if isinstance(entry.get(field), str) and entry[field]
+        ]
+
+    def set_language(self, language: str) -> None:
+        """Puts the names and descriptions of the items, resources, perks and glyphs in a
+        language of the game. A language that the cache has no texts for gives English."""
+        self.tr = gametexts.Texts(self.texts, language)
+        for entry, field, english in self._english:
+            namespace, key = entry.get('text_keys', {}).get(field) or ('', '')
+            local = self.tr.get(namespace, key) if self.tr and key else ''
+            entry[field] = local or self.tr.find(english, namespace)
+
+    @property
+    def language(self) -> str:
+        return self.tr.language
+
+    def languages(self) -> list[str]:
+        """The languages the cache has texts in, in the order of gametexts.LANGUAGES."""
+        return [code for code in gametexts.LANGUAGES if code in self.texts] or [gametexts.ENGLISH]
+
+    def text(self, namespace: str, key: str, default: str = '') -> str:
+        """A text of the game by its key, in the chosen language."""
+        return self.tr.get(namespace, key, default)
+
+    def ship_name(self, ship: int) -> str:
+        """The name of a player ship by its number in SHIPS, in the chosen language."""
+        return self.translate(SHIPS[ship], 'Ships') if 0 <= ship < len(SHIPS) else 'Ship %d' % ship
+
+    def translate(self, english: str, namespace: str = '') -> str:
+        """An English text of the game in the chosen language, or as it is."""
+        return self.tr.find(english, namespace)
 
     def __bool__(self) -> bool:
         return bool(self.equipment)
 
     def to_json(self) -> dict[str, Any]:
+        """The tables as the cache file keeps them: with the texts in English."""
+        language = self.language
+        self.set_language(gametexts.ENGLISH)
+        try:
+            return json.loads(json.dumps(self._tables()))
+        finally:
+            self.set_language(language)
+
+    def _tables(self) -> dict[str, Any]:
         return {
             'format': FORMAT,
             'source': self.source,
@@ -552,7 +561,7 @@ class GameData:
         path = path or cache_file()
         os.makedirs(os.path.dirname(path), exist_ok=True)
         with open(path + '.new', 'w', encoding='utf-8') as f:
-            json.dump(self.to_json(), f, indent=1, sort_keys=True)
+            json.dump(self.to_json(), f, indent=1, sort_keys=True, ensure_ascii=False)
         os.replace(path + '.new', path)
         return path
 
@@ -568,18 +577,16 @@ class GameData:
         classes: dict[str, dict[str, Any]] = {}
         blueprints = read_blueprints(game, ('Blueprints/Equipment/', 'Blueprints/Pickups/'), progress, classes)
         classes = {p: c for p, c in classes.items() if '/Equipment/' in p and '/Impacts/' not in p}
-        texts = {}
-        locres = pak.read_files(game, CONTENT + 'Localization/BaseGame_ShortTexts/en/')
-        if locres:
-            found = parse_locres(next(iter(locres.values())))
-            texts = {ns: found[ns] for ns in TEXT_NAMESPACES if ns in found}
+        texts = gametexts.read(pak.read_files(game, gametexts.LOCALIZATION))
 
         equipment = {}
-        resources = {}
+        resources: dict[str, dict[str, Any]] = {}
         for path, values in blueprints.items():
             name = short_name(path)
             if 'ResourceName' in values and '/Pickups/' in path:
                 resources[path] = {'name': _source(values['ResourceName'])}
+                if keys := _text_keys(name=values['ResourceName']):
+                    resources[path]['text_keys'] = keys
                 icon = values.get('ResourceIconFull') or values.get('ResourceIcon')
                 if isinstance(icon, dict) and (texture := gameicons.texture_name(icon.get('ResourceObject'))):
                     resources[path]['icon'] = texture
@@ -592,6 +599,9 @@ class GameData:
             entry = {
                 'name': _source(values.get('EquipmentName')),
                 'description': _source(values.get('EquipmentDescription')),
+                'text_keys': _text_keys(
+                    name=values.get('EquipmentName'), description=values.get('EquipmentDescription')
+                ),
                 'kind': row.get('kind') or _kind_from_parents(path, blueprints, listed),
                 'category': category(values),
                 'tier': row.get('tier', 0),

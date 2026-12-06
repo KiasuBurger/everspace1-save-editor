@@ -469,7 +469,7 @@ class PilotPages:
         with w.filling():
             for i, unlocked in enumerate(profile.ships(props)):
                 row = 2 * i
-                name = SHIPS[i] if i < len(SHIPS) else 'Ship %d' % i
+                name = w.game.ship_name(i)
                 icon = w.icon_named(SHIP_ICONS[i] if i < len(SHIP_ICONS) else None, 50, 50)
                 if icon:
                     if not unlocked:

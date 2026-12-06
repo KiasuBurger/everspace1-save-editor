@@ -24,7 +24,7 @@ resource.
 from typing import TYPE_CHECKING
 
 from .. import attributes, profile, run
-from ..gamedata import SHIP_ICONS, SHIPS, short_name
+from ..gamedata import SHIP_ICONS, short_name
 from ..profile import get
 from ..run import Slots
 from ..savegame import Properties
@@ -163,7 +163,7 @@ class LoadoutPage:
         icon = w.icon_named(SHIP_ICONS[ship] if 0 <= ship < len(SHIP_ICONS) else None, 40, 40)
         if icon:
             top.append(icon)
-        title = label((SHIPS[ship] if 0 <= ship < len(SHIPS) else 'Ship %d' % ship).upper(), 'page-title')
+        title = label(self.window.game.ship_name(ship).upper(), 'page-title')
         title.set_valign(Gtk.Align.CENTER)
         top.append(title)
         w.page.append(top)

@@ -20,7 +20,7 @@ equipment and resources, and bonus_page.py has the bonus gear of a run that has 
 from typing import TYPE_CHECKING
 
 from .. import run
-from ..gamedata import SHIP_ICONS, SHIPS, GameData, short_name
+from ..gamedata import SHIP_ICONS, GameData, short_name
 from ..profile import get
 from ..savegame import Properties
 from .document import Document
@@ -124,7 +124,7 @@ class RunPages:
         icon = w.icon_named(SHIP_ICONS[ship] if 0 <= ship < len(SHIP_ICONS) else None, 40, 40)
         if icon:
             name.append(icon)
-        name.append(label(SHIPS[ship] if 0 <= ship < len(SHIPS) else str(ship), 'strong'))
+        name.append(label(self.window.game.ship_name(ship), 'strong'))
         grid.attach(name, 1, row, 1, 1)
         row += 1
         for title, text in where_rows(props):

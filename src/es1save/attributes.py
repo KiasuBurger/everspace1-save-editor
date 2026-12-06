@@ -966,8 +966,11 @@ def _format_number(value: float, whole: bool) -> str:
     return sign + grouped + ('.' + fraction if fraction else '')
 
 
-def attribute_name(index: int) -> str:
-    return ATTRIBUTES[index][1].upper()
+def attribute_name(index: int, game: GameData | None = None) -> str:
+    """The name of an attribute as the equipment screen shows it, in the language of the
+    game's texts when `game` is given."""
+    name = ATTRIBUTES[index][1]
+    return (game.translate(name, 'Equipment Attributes') if game else name).upper()
 
 
 def attribute_text(index: int, value: float) -> str:
@@ -1030,13 +1033,13 @@ def rows(
     out: list[Row] = []
     incompatible = entry.get('incompatible_ships') or []
     if incompatible:
-        names = game.texts.get('GetShipClassName', {})
         allowed = [i for i, c in enumerate(SHIP_CLASSES) if c not in incompatible]
         text = '\n'.join(
-            names.get('GET_SHIP_CLASS_NAME_' + SHIP_CLASS_KEYS[i], SHIP_CLASSES[i].upper()) for i in allowed
+            game.text('GetShipClassName', 'GET_SHIP_CLASS_NAME_' + SHIP_CLASS_KEYS[i], SHIP_CLASSES[i].upper())
+            for i in allowed
         )
         state = '' if ship is None else 'better' if ship in allowed else 'worse'
-        label = game.texts.get('EquipmentInfo', {}).get('EQUIPMENT_INFO_CLASS_RESTRICTION', 'CLASS RESTRICTION')
+        label = game.text('EquipmentInfo', 'EQUIPMENT_INFO_CLASS_RESTRICTION', 'CLASS RESTRICTION')
         out.append(Row('', label, text, None, state))
     attributes = entry.get('attributes') or []
     if not attributes or path not in game.classes:
@@ -1058,7 +1061,7 @@ def rows(
         if index == HOMING and value <= 0:
             continue  # GetEquipmentAttributeDisplayInfo shows Homing only when it is above 0
         text = attribute_text(index, value)
-        out.append(Row(name, attribute_name(index), text, value, compare(index, value, baseline)))
+        out.append(Row(name, attribute_name(index, game), text, value, compare(index, value, baseline)))
     return out, failed
 
 
@@ -1075,7 +1078,7 @@ def mod_rows(game: GameData, path: str, seed: int = 0) -> list[Row]:
     mod.props['Seed'] = seed
     found = values(vm, mod, attributes)
     return [
-        Row(ATTRIBUTES[i][0], attribute_name(i), attribute_text(i, v), v, '')
+        Row(ATTRIBUTES[i][0], attribute_name(i, game), attribute_text(i, v), v, '')
         for i, v in ((ATTRIBUTE_INDEX[n], found.get(ATTRIBUTE_INDEX[n])) for n in attributes if n in ATTRIBUTE_INDEX)
         if v is not None
     ]

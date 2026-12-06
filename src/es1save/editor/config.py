@@ -24,6 +24,7 @@ backups             False when saving keeps no copy of the file it replaces
 backup_directory    where saving keeps a copy of the file it replaces. Without it, the default
 backups_kept        how many copies of each file to keep there; without it, all of them
 theme               'game' for the game's colours (the default), or 'system' for the GTK theme
+language            the language of the game's texts, such as 'de'. Without it, the game's language.
 
 The command line's options win over these.
 """
@@ -90,3 +91,9 @@ def backups_kept() -> int | None:
     """How many copies of each file the backup directory keeps, or None for all of them."""
     kept = load().get('backups_kept')
     return kept if isinstance(kept, int) and not isinstance(kept, bool) and kept > 0 else None
+
+
+def language() -> str | None:
+    """The language chosen for the game's texts, or None for the language the game uses."""
+    chosen = load().get('language')
+    return chosen if isinstance(chosen, str) and chosen else None
