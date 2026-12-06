@@ -132,7 +132,7 @@ def margins(widget: Gtk.Widget, size: int) -> None:
 
 class EditorWindow(Gtk.ApplicationWindow):
     def __init__(self, app: Gtk.Application, game: GameData, icons: IconStore | None = None) -> None:
-        super().__init__(application=app, title=_('Everspace save editor'))
+        super().__init__(application=app)
         self.game = game
         self.icons = icons or IconStore(None)
         self.session: Session | None = None
@@ -145,24 +145,21 @@ class EditorWindow(Gtk.ApplicationWindow):
         self.set_default_size(1280, 900)
 
         header = Gtk.HeaderBar()
-        self.title_label = label(_('EVERSPACE SAVE EDITOR'), 'title app-title', xalign=0.5)
-        self.subtitle_label = label(_('No saves open'), 'subtitle', xalign=0.5)
+        self.title_label = label('', 'title app-title', xalign=0.5)
+        self.subtitle_label = label('', 'subtitle', xalign=0.5)
         titles = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, valign=Gtk.Align.CENTER)
         titles.append(self.title_label)
         titles.append(self.subtitle_label)
         header.set_title_widget(titles)
-        open_button = Gtk.Button(label=_('Open…'))
+        open_button = self.open_button = Gtk.Button()
         open_button.connect('clicked', lambda _b: self.choose_file())
         header.pack_start(open_button)
-        self.save_button = Gtk.Button(label=_('Save'), sensitive=False)
+        self.save_button = Gtk.Button(sensitive=False)
         self.save_button.add_css_class('accent')
         self.save_button.add_css_class('suggested-action')
         self.save_button.connect('clicked', lambda _b: self.save())
-        menu = Gio.Menu()
-        menu.append(_('Settings'), 'win.settings')
-        menu.append(_('About'), 'win.about')
-        menu_button = Gtk.MenuButton(icon_name='open-menu-symbolic', menu_model=menu, tooltip_text=_('Menu'))
-        header.pack_end(menu_button)
+        self.menu_button = Gtk.MenuButton(icon_name='open-menu-symbolic')
+        header.pack_end(self.menu_button)
         header.pack_end(self.save_button)
         self.set_titlebar(header)
 
@@ -174,11 +171,10 @@ class EditorWindow(Gtk.ApplicationWindow):
             self.actions[name] = action
             app.set_accels_for_action('win.' + name, [accel])
         self.actions['save'].set_enabled(False)
-        open_button.set_tooltip_text(_('Ctrl+O'))
-        self.save_button.set_tooltip_text(_('Ctrl+S'))
         about = Gio.SimpleAction.new('about', None)
         about.connect('activate', lambda _a, _p: self.show_about())
         self.add_action(about)
+        self.name_controls()
 
         root = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
         body = Gtk.Box(vexpand=True)
@@ -254,6 +250,29 @@ class EditorWindow(Gtk.ApplicationWindow):
             self.status.add_css_class('error')
         else:
             self.status.remove_css_class('error')
+
+    def name_controls(self) -> None:
+        """Gives the title bar its text, in the language of the editor."""
+        self.set_title(_('Everspace save editor'))
+        self.title_label.set_label(_('EVERSPACE SAVE EDITOR'))
+        self.open_button.set_label(_('Open…'))
+        self.open_button.set_tooltip_text(_('Ctrl+O'))
+        self.save_button.set_label(_('Save'))
+        self.save_button.set_tooltip_text(_('Ctrl+S'))
+        menu = Gio.Menu()
+        menu.append(_('Settings'), 'win.settings')
+        menu.append(_('About'), 'win.about')
+        self.menu_button.set_menu_model(menu)
+        self.menu_button.set_tooltip_text(_('Menu'))
+        self.update_title()
+
+    def translate(self) -> None:
+        """Draws the window again in the language of the editor, after the language changed."""
+        self.name_controls()
+        if self.session:
+            self.redraw()
+        else:
+            self.show_welcome()
 
     def update_title(self) -> None:
         dirty = bool(self.session and self.session.dirty)

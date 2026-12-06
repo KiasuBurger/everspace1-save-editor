@@ -27,8 +27,9 @@ Mark each text that the editor shows:
     pgettext('menu', 'Open')                   a text that has a context
     N_('Saves')                                a text that is translated where it is used
 
-The editor selects the language once, when it starts, before it makes its widgets. Thus all
-the text of a window is in one language.
+The editor selects the language when it starts, before it makes its widgets, and again when
+the settings change it. After a change, the window draws its text again. Thus translate a text
+where the editor shows it, and do not keep the result.
 """
 
 import ast

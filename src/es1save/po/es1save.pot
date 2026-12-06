@@ -772,10 +772,6 @@ msgid "Rebuild the cache to read the translations from the game."
 msgstr ""
 
 #: src/es1save/editor/settings.py
-msgid "The editor's own text changes when the editor starts again."
-msgstr ""
-
-#: src/es1save/editor/settings.py
 msgid "COLOURS"
 msgstr ""
 
@@ -857,15 +853,19 @@ msgid "EVERSPACE SAVE EDITOR"
 msgstr ""
 
 #: src/es1save/editor/window.py
-msgid "No saves open"
-msgstr ""
-
-#: src/es1save/editor/window.py
 msgid "Open…"
 msgstr ""
 
 #: src/es1save/editor/window.py
+msgid "Ctrl+O"
+msgstr ""
+
+#: src/es1save/editor/window.py
 msgid "Save"
+msgstr ""
+
+#: src/es1save/editor/window.py
+msgid "Ctrl+S"
 msgstr ""
 
 #: src/es1save/editor/window.py
@@ -877,11 +877,7 @@ msgid "Menu"
 msgstr ""
 
 #: src/es1save/editor/window.py
-msgid "Ctrl+O"
-msgstr ""
-
-#: src/es1save/editor/window.py
-msgid "Ctrl+S"
+msgid "No saves open"
 msgstr ""
 
 #: src/es1save/editor/window.py

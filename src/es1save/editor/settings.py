@@ -39,7 +39,7 @@ THEMES = (('game', N_('Everspace-esque')), ('system', N_('System Theme')))
 
 class SettingsDialog(Gtk.Window):
     def __init__(self, window: EditorWindow) -> None:
-        super().__init__(transient_for=window, modal=True, title=_('Settings'), resizable=False)
+        super().__init__(transient_for=window, modal=True, resizable=False)
         self.add_css_class('es1')
         self.add_css_class('settings')
         close_on_escape(self)
@@ -51,7 +51,7 @@ class SettingsDialog(Gtk.Window):
             page = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
             margins(page, 18)
             self.pages[name] = page
-            self.stack.add_titled(page, name, _(title))
+            self.stack.add_titled(page, name, title)
         switcher = Gtk.StackSwitcher(stack=self.stack, halign=Gtk.Align.CENTER)
         switcher.set_margin_top(12)
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
@@ -61,9 +61,11 @@ class SettingsDialog(Gtk.Window):
         self.fill()
 
     def fill(self) -> None:
-        """Draws the pages from the settings as they are now."""
-        for page in self.pages.values():
-            clear(page)
+        """Draws the pages from the settings as they are now, in the language of the editor."""
+        self.set_title(_('Settings'))
+        for name, title in PAGES:
+            self.stack.get_page(self.pages[name]).set_title(_(title))
+            clear(self.pages[name])
         self.fill_game(self.pages['game'])
         self.fill_saves(self.pages['saves'])
         self.fill_appearance(self.pages['appearance'])
@@ -161,8 +163,6 @@ class SettingsDialog(Gtk.Window):
         page.append(row(_('Language'), languages))
         if len(game_languages) < 2:
             page.append(label(_('Rebuild the cache to read the translations from the game.'), 'dim', wrap=True))
-        if (language() if language() in i18n.languages() else 'en') != i18n.language():
-            page.append(label(_("The editor's own text changes when the editor starts again."), 'dim', wrap=True))
 
         page.append(label(_('COLOURS'), 'section-title'))
         theme = config.load().get('theme')
@@ -208,7 +208,8 @@ class SettingsDialog(Gtk.Window):
     def set_language(self, code: str | None) -> None:
         self.change(language=code)
         self.window.game.set_language(language())
-        self.window.redraw()
+        i18n.set_language(language())
+        self.window.translate()
 
     def set_open_mode(self, fixed: bool) -> None:
         if not fixed:
