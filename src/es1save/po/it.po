@@ -1,0 +1,1046 @@
+# The texts of the es1save editor, in Italian.
+msgid ""
+msgstr ""
+"Project-Id-Version: es1save\n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: src/es1save/editor/__init__.py
+msgid "Free software under the GNU General Public License, version 3 or later."
+msgstr "Software libero sotto la GNU General Public License, versione 3 o successiva."
+
+#: src/es1save/editor/application.py
+msgid "The game was not found: names and limits are not available."
+msgstr "Gioco non trovato: nomi e limiti non sono disponibili."
+
+#: src/es1save/editor/application.py
+#, python-format
+msgid "Reading the game's data from %s…"
+msgstr "Lettura dei dati del gioco da %s…"
+
+#: src/es1save/editor/application.py
+#, python-format
+msgid "Could not read the game's data: %s"
+msgstr "Impossibile leggere i dati del gioco: %s"
+
+#: src/es1save/editor/application.py
+#, python-format
+msgid "Could not read the game's icons: %s"
+msgstr "Impossibile leggere le icone del gioco: %s"
+
+#: src/es1save/editor/application.py
+#, python-format
+msgid "Read the game's files from %s"
+msgstr "File del gioco letti da %s"
+
+#: src/es1save/editor/bonus_page.py
+msgid "BONUS GEAR"
+msgstr "EQUIPAGGIAMENTO BONUS"
+
+#: src/es1save/editor/bonus_page.py
+msgid "The gear that the run starts with: the offer that the pilot chose on the Bonus Gear screen, then random resources. The game reads it only for a run that has not started yet."
+msgstr "L'equipaggiamento con cui inizia la partita: l'offerta che il pilota ha scelto nella schermata dell'equipaggiamento bonus, poi risorse casuali. Il gioco lo legge solo per una partita non ancora iniziata."
+
+#: src/es1save/editor/bonus_page.py
+msgid "ITEMS"
+msgstr "OGGETTI"
+
+#: src/es1save/editor/bonus_page.py
+#, python-format
+msgid "At its level, the Bonus gear perk gives an offer of %d entry. An entry can be an item or a resource."
+msgid_plural "At its level, the Bonus gear perk gives an offer of %d entries. An entry can be an item or a resource."
+msgstr[0] "Al suo livello, il beneficio Equipaggiamento bonus offre %d elemento. Un elemento può essere un oggetto o una risorsa."
+msgstr[1] "Al suo livello, il beneficio Equipaggiamento bonus offre %d elementi. Un elemento può essere un oggetto o una risorsa."
+
+#: src/es1save/editor/bonus_page.py
+#: src/es1save/editor/loadout_page.py
+#, python-format
+msgid "Tier %d"
+msgstr "Livello %d"
+
+#: src/es1save/editor/bonus_page.py
+#: src/es1save/editor/loadout_page.py
+msgid "Empty slot: click to add an item"
+msgstr "Slot vuoto: fai clic per aggiungere un oggetto"
+
+#: src/es1save/editor/bonus_page.py
+#: src/es1save/editor/loadout_page.py
+msgid "RESOURCES"
+msgstr "RISORSE"
+
+#: src/es1save/editor/bonus_page.py
+#: src/es1save/editor/loadout_page.py
+msgid ""
+"Select an item to see and change it.\n"
+"Click an empty slot to add one."
+msgstr ""
+"Seleziona un oggetto per vederlo e modificarlo.\n"
+"Fai clic su uno slot vuoto per aggiungerne uno."
+
+#: src/es1save/editor/bonus_page.py
+#: src/es1save/editor/loadout_page.py
+#: src/es1save/run.py
+msgid "Resource"
+msgstr "Risorsa"
+
+#: src/es1save/editor/bonus_page.py
+#: src/es1save/editor/loadout_page.py
+msgid "Amount"
+msgstr "Quantità"
+
+#: src/es1save/editor/bonus_page.py
+#: src/es1save/editor/loadout_page.py
+msgid "EMPTY SLOT"
+msgstr "SLOT VUOTO"
+
+#: src/es1save/editor/bonus_page.py
+#, python-format
+msgid "Bonus item %d"
+msgstr "Oggetto bonus %d"
+
+#: src/es1save/editor/bonus_page.py
+#: src/es1save/editor/loadout_page.py
+msgid "The game's data is not available, so the editor cannot offer items."
+msgstr "I dati del gioco non sono disponibili, quindi l'editor non può offrire oggetti."
+
+#: src/es1save/editor/bonus_page.py
+#: src/es1save/editor/loadout_page.py
+msgid "Add"
+msgstr "Aggiungi"
+
+#: src/es1save/editor/bonus_page.py
+#: src/es1save/editor/loadout_page.py
+msgid "Item"
+msgstr "Oggetto"
+
+#: src/es1save/editor/bonus_page.py
+#: src/es1save/editor/loadout_page.py
+#, python-format
+msgid "%d for each slot"
+msgid_plural "%d for each slot"
+msgstr[0] "%d per slot"
+msgstr[1] "%d per slot"
+
+#: src/es1save/editor/bonus_page.py
+#: src/es1save/editor/loadout_page.py
+#: src/es1save/editor/run_pages.py
+msgid "Remove"
+msgstr "Rimuovi"
+
+#: src/es1save/editor/document.py
+#, python-format
+msgid "%(file)s is not an Everspace save (it holds %(kind)s)"
+msgstr "%(file)s non è un salvataggio di Everspace (contiene %(kind)s)"
+
+#: src/es1save/editor/document.py
+msgid "no save class"
+msgstr "nessuna classe di salvataggio"
+
+#: src/es1save/editor/document.py
+#, python-format
+msgid "no Everspace saves in %s"
+msgstr "nessun salvataggio di Everspace in %s"
+
+#: src/es1save/editor/loadout_page.py
+#, python-format
+msgid "The ship of the run holds %(limit)d. The game keeps a larger amount from the save, but the ship usually collects no more until it has less than %(limit)d."
+msgstr "La nave della partita ne contiene %(limit)d. Il gioco tiene una quantità maggiore dal salvataggio, ma di solito la nave non ne raccoglie altri finché non ne ha meno di %(limit)d."
+
+#: src/es1save/editor/loadout_page.py
+#, python-format
+msgid "%d mod"
+msgid_plural "%d mods"
+msgstr[0] "%d mod"
+msgstr[1] "%d mod"
+
+#: src/es1save/editor/loadout_page.py
+msgid "The editor cannot tell how many slots the ship has: the perks are not open, or the game data does not have the slots of this ship."
+msgstr "L'editor non può sapere quanti slot ha la nave: i benefici non sono aperti, oppure i dati del gioco non hanno gli slot di questa nave."
+
+#: src/es1save/editor/loadout_page.py
+msgid "EQUIPPED"
+msgstr "IN USO"
+
+#: src/es1save/editor/loadout_page.py
+msgid "(MORE ITEMS THAN SLOTS)"
+msgstr "(PIÙ OGGETTI CHE SLOT)"
+
+#: src/es1save/editor/loadout_page.py
+msgid "Ship limit"
+msgstr "Limite della nave"
+
+#: src/es1save/editor/loadout_page.py
+#, python-format
+msgid "%(slots)s, slot %(slot)d"
+msgstr "%(slots)s, slot %(slot)d"
+
+#: src/es1save/editor/loadout_page.py
+msgid "Ammo"
+msgstr "Munizioni"
+
+#: src/es1save/editor/loadout_page.py
+#, python-format
+msgid "TIER %d"
+msgstr "LIVELLO %d"
+
+#: src/es1save/editor/loadout_page.py
+msgid "ATTRIBUTES"
+msgstr "ATTRIBUTI"
+
+#: src/es1save/editor/loadout_page.py
+#, python-format
+msgid "The editor cannot calculate what %s does."
+msgstr "L'editor non può calcolare l'effetto di %s."
+
+#: src/es1save/editor/loadout_page.py
+#, python-format
+msgid "MODS  (%(installed)d OF %(limit)d)"
+msgstr "MOD  (%(installed)d DI %(limit)d)"
+
+#: src/es1save/editor/loadout_page.py
+msgid "Remove this mod"
+msgstr "Rimuovi questa mod"
+
+#: src/es1save/editor/loadout_page.py
+msgid "Add mod"
+msgstr "Aggiungi mod"
+
+#: src/es1save/editor/loadout_page.py
+msgid "No mods fit this item."
+msgstr "Nessuna mod è adatta a questo oggetto."
+
+#: src/es1save/editor/loadout_page.py
+#, python-format
+msgid "(tier %d)"
+msgstr "(livello %d)"
+
+#: src/es1save/editor/pilot_pages.py
+msgid "DNA fragments"
+msgstr "Frammenti di DNA"
+
+#: src/es1save/editor/pilot_pages.py
+msgid "Runs"
+msgstr "Partite"
+
+#: src/es1save/editor/pilot_pages.py
+msgid "Wins"
+msgstr "Vittorie"
+
+#: src/es1save/editor/pilot_pages.py
+msgid "Kills"
+msgstr "Uccisioni"
+
+#: src/es1save/editor/pilot_pages.py
+msgid "Most kills in a run"
+msgstr "Più uccisioni in una partita"
+
+#: src/es1save/editor/pilot_pages.py
+msgid "Most credits"
+msgstr "Più crediti"
+
+#: src/es1save/editor/pilot_pages.py
+msgid "Furthest sector"
+msgstr "Settore più lontano"
+
+#: src/es1save/editor/pilot_pages.py
+msgid "Credits picked up"
+msgstr "Crediti raccolti"
+
+#: src/es1save/editor/pilot_pages.py
+#: src/es1save/editor/run_pages.py
+msgid "Playing time"
+msgstr "Tempo di gioco"
+
+#: src/es1save/editor/pilot_pages.py
+msgid "Saved by game version"
+msgstr "Salvato dalla versione del gioco"
+
+#: src/es1save/editor/pilot_pages.py
+msgid "PRIMARY WEAPONS"
+msgstr "ARMI PRIMARIE"
+
+#: src/es1save/editor/pilot_pages.py
+msgid "SECONDARY WEAPONS"
+msgstr "ARMI SECONDARIE"
+
+#: src/es1save/editor/pilot_pages.py
+msgid "DEVICES"
+msgstr "DISPOSITIVI"
+
+#: src/es1save/editor/pilot_pages.py
+msgid "CONSUMABLES"
+msgstr "CONSUMABILI"
+
+#: src/es1save/editor/pilot_pages.py
+msgid "MODS"
+msgstr "MOD"
+
+#: src/es1save/editor/pilot_pages.py
+msgid "GLYPHS"
+msgstr "GLIFI"
+
+#: src/es1save/editor/pilot_pages.py
+msgid "SUB-ROUTINES"
+msgstr "SUB-ROUTINE"
+
+#: src/es1save/editor/pilot_pages.py
+#, python-format
+msgid "%(hours)d h %(minutes)02d min"
+msgstr "%(hours)d h %(minutes)02d min"
+
+#: src/es1save/editor/pilot_pages.py
+msgid "The game gives a regular run the starting loadout that the pilot chose for the ship, when the run starts. The run save does not record the loadout, so a change has no effect on a run that started. A hardcore run always starts with loadout A."
+msgstr "All'inizio di una partita normale, il gioco dà alla nave la configurazione iniziale scelta dal pilota. Il salvataggio della partita non registra la configurazione, quindi una modifica non ha effetto su una partita iniziata. Una partita hardcore inizia sempre con la configurazione A."
+
+#: src/es1save/editor/pilot_pages.py
+#, python-format
+msgid "Loadout %s"
+msgstr "Configurazione %s"
+
+#: src/es1save/editor/pilot_pages.py
+#, python-format
+msgid "(locked: reach sector %d with this ship to unlock it)"
+msgstr "(bloccata: raggiungi il settore %d con questa nave per sbloccarla)"
+
+#: src/es1save/editor/pilot_pages.py
+#: src/es1save/editor/window.py
+msgid "PILOT"
+msgstr "PILOTA"
+
+#: src/es1save/editor/pilot_pages.py
+msgid "Name"
+msgstr "Nome"
+
+#: src/es1save/editor/pilot_pages.py
+msgid "Viridian Energy"
+msgstr "Energia verde"
+
+#: src/es1save/editor/pilot_pages.py
+msgid "RECORDS"
+msgstr "RECORD"
+
+#: src/es1save/editor/pilot_pages.py
+msgid "PERKS"
+msgstr "BENEFICI"
+
+#: src/es1save/editor/pilot_pages.py
+msgid "A level of a perk is bought in one step or in several. Setting the level clears the steps towards the next level. A perk that is bought opens the perks after it, as in the hangar."
+msgstr "Un livello di un beneficio si compra in uno o più passi. Impostare il livello cancella i passi verso il livello successivo. Un beneficio comprato apre i benefici che lo seguono, come nell'hangar."
+
+#: src/es1save/editor/pilot_pages.py
+msgid "HARDCORE PERKS"
+msgstr "BENEFICI HARDCORE"
+
+#: src/es1save/editor/pilot_pages.py
+msgid "A hardcore run has its own perks. The pilot's perks do not change them. The run starts with each perk at its hardcore level, and the ship gets its slots and values from these perks. The page shows the perks for all ships and the perks for the run's ship. The perks of the other ships have no effect on the run."
+msgstr "Una partita hardcore ha i suoi benefici. I benefici del pilota non li cambiano. La partita inizia con ogni beneficio al suo livello hardcore, e la nave prende slot e valori da questi benefici. La pagina mostra i benefici per tutte le navi e quelli per la nave della partita. I benefici delle altre navi non hanno effetto sulla partita."
+
+#: src/es1save/editor/pilot_pages.py
+msgid "This save has no perks."
+msgstr "Questo salvataggio non ha benefici."
+
+#: src/es1save/editor/pilot_pages.py
+msgid "The game's data is not available, so the levels of the perks are not known."
+msgstr "I dati del gioco non sono disponibili, quindi i livelli dei benefici non sono noti."
+
+#: src/es1save/editor/pilot_pages.py
+msgid "Buy every level of every perk"
+msgstr "Compra ogni livello di ogni beneficio"
+
+#: src/es1save/editor/pilot_pages.py
+msgid "Reset all perks to the hardcore starting values"
+msgstr "Riporta tutti i benefici ai valori iniziali hardcore"
+
+#: src/es1save/editor/pilot_pages.py
+msgid "Credits spent on perks in this run"
+msgstr "Crediti spesi in benefici in questa partita"
+
+#: src/es1save/editor/pilot_pages.py
+msgid "ALL SHIPS"
+msgstr "TUTTE LE NAVI"
+
+#: src/es1save/editor/pilot_pages.py
+msgid "Unlocked"
+msgstr "Sbloccato"
+
+#: src/es1save/editor/pilot_pages.py
+#, python-format
+msgid "of %d"
+msgstr "di %d"
+
+#: src/es1save/editor/pilot_pages.py
+#, python-format
+msgid "(hardcore %d)"
+msgstr "(hardcore %d)"
+
+#: src/es1save/editor/pilot_pages.py
+#, python-format
+msgid "of %d step"
+msgid_plural "of %d steps"
+msgstr[0] "di %d passo"
+msgstr[1] "di %d passi"
+
+#: src/es1save/editor/pilot_pages.py
+#, python-format
+msgid "Base %s"
+msgstr "Base %s"
+
+#: src/es1save/editor/pilot_pages.py
+#, python-format
+msgid "Next level: %s"
+msgstr "Livello successivo: %s"
+
+#: src/es1save/editor/pilot_pages.py
+msgid "Last level"
+msgstr "Ultimo livello"
+
+#: src/es1save/editor/pilot_pages.py
+#, python-format
+msgid "Bought every level of %d perk"
+msgid_plural "Bought every level of %d perks"
+msgstr[0] "Comprato ogni livello di %d beneficio"
+msgstr[1] "Comprato ogni livello di %d benefici"
+
+#: src/es1save/editor/pilot_pages.py
+msgid "Buy every perk?"
+msgstr "Comprare tutti i benefici?"
+
+#: src/es1save/editor/pilot_pages.py
+msgid "Every perk is unlocked and set to its last level."
+msgstr "Ogni beneficio viene sbloccato e portato al suo ultimo livello."
+
+#: src/es1save/editor/pilot_pages.py
+msgid "Buy all"
+msgstr "Compra tutto"
+
+#: src/es1save/editor/pilot_pages.py
+#, python-format
+msgid "Reset %d perk to the hardcore starting values"
+msgid_plural "Reset %d perks to the hardcore starting values"
+msgstr[0] "%d beneficio riportato ai valori iniziali hardcore"
+msgstr[1] "%d benefici riportati ai valori iniziali hardcore"
+
+#: src/es1save/editor/pilot_pages.py
+msgid "Reset all perks?"
+msgstr "Ripristinare tutti i benefici?"
+
+#: src/es1save/editor/pilot_pages.py
+msgid "Every perk is unlocked and set to the level that a hardcore run starts with. The steps towards the next level are cleared."
+msgstr "Ogni beneficio viene sbloccato e portato al livello con cui inizia una partita hardcore. I passi verso il livello successivo vengono cancellati."
+
+#: src/es1save/editor/pilot_pages.py
+msgid "Reset perks"
+msgstr "Ripristina benefici"
+
+#: src/es1save/editor/pilot_pages.py
+msgid "BLUEPRINTS"
+msgstr "PROGETTI"
+
+#: src/es1save/editor/pilot_pages.py
+msgid "The items the hangar can give as blueprints at the start of a run."
+msgstr "Gli oggetti che l'hangar può dare come progetti all'inizio di una partita."
+
+#: src/es1save/editor/pilot_pages.py
+msgid "Unlock all"
+msgstr "Sblocca tutto"
+
+#: src/es1save/editor/pilot_pages.py
+msgid "Lock all"
+msgstr "Blocca tutto"
+
+#. TRANSLATORS: a section and how many of its things are unlocked, as in "Weapons  (3 of 20)"
+#: src/es1save/editor/pilot_pages.py
+#, python-format
+msgid "%(section)s  (%(on)d of %(all)d)"
+msgstr "%(section)s  (%(on)d di %(all)d)"
+
+#: src/es1save/editor/pilot_pages.py
+msgid "OTHERS IN THE SAVE"
+msgstr "ALTRI NEL SALVATAGGIO"
+
+#: src/es1save/editor/pilot_pages.py
+msgid "SHIPS"
+msgstr "NAVI"
+
+#: src/es1save/editor/pilot_pages.py
+msgid "The game has a step that unlocks the starter perks of a ship (UnlockStarterPerksForShip). The editor does not do that step when it unlocks a ship. If perks of the ship stay locked, unlock them on the Perks page.\n"
+msgstr "Il gioco ha un passo che sblocca i benefici iniziali di una nave (UnlockStarterPerksForShip). L'editor non fa quel passo quando sblocca una nave. Se dei benefici della nave restano bloccati, sbloccali nella pagina Benefici.\n"
+
+#: src/es1save/editor/pilot_pages.py
+#, python-format
+msgid "%d run"
+msgid_plural "%d runs"
+msgstr[0] "%d partita"
+msgstr[1] "%d partite"
+
+#: src/es1save/editor/pilot_pages.py
+msgid "ENHANCEMENT SLOTS"
+msgstr "SLOT MIGLIORAMENTO"
+
+#: src/es1save/editor/pilot_pages.py
+#, python-format
+msgid "ENHANCEMENT SLOTS: %(unlocked)d OF %(all)d UNLOCKED"
+msgstr "SLOT MIGLIORAMENTO: %(unlocked)d DI %(all)d SBLOCCATI"
+
+#: src/es1save/editor/pilot_pages.py
+#, python-format
+msgid "STARTING LOADOUT: %(unlocked)d OF %(all)d UNLOCKED"
+msgstr "CONFIGURAZIONE INIZIALE: %(unlocked)d DI %(all)d SBLOCCATE"
+
+#: src/es1save/editor/pilot_pages.py
+msgid "GLYPHS AND ENHANCEMENTS"
+msgstr "GLIFI E MIGLIORAMENTI"
+
+#: src/es1save/editor/pilot_pages.py
+msgid "The hangar can give a glyph that is unlocked. The page does not show the handicaps of hardcore runs: the game does not lock or unlock them."
+msgstr "L'hangar può dare un glifo sbloccato. La pagina non mostra gli handicap delle partite hardcore: il gioco non li blocca né li sblocca."
+
+#: src/es1save/editor/pilot_pages.py
+msgid "OTHERS"
+msgstr "ALTRI"
+
+#: src/es1save/editor/run_pages.py
+msgid "Credits"
+msgstr "Crediti"
+
+#: src/es1save/editor/run_pages.py
+msgid "Fuel"
+msgstr "Combustibile"
+
+#: src/es1save/editor/run_pages.py
+msgid "The column of the location in the map of the sector, and the number of columns. A sector can have more than one location in a column. A path visits one location in each column, and some paths skip a column."
+msgstr "La colonna del luogo nella mappa del settore e il numero di colonne. Un settore può avere più luoghi in una colonna. Un percorso visita un luogo per colonna, e alcuni percorsi saltano una colonna."
+
+#: src/es1save/editor/run_pages.py
+msgid "System ID"
+msgstr "ID del sistema"
+
+#: src/es1save/editor/run_pages.py
+msgid "Location ID"
+msgstr "ID del luogo"
+
+#: src/es1save/editor/run_pages.py
+msgid "The game added the slot. If you remove the buff, the slot stays."
+msgstr "Il gioco ha aggiunto lo slot. Se rimuovi il potenziamento, lo slot resta."
+
+#: src/es1save/editor/run_pages.py
+msgid "The game adds the slot when it loads the run."
+msgstr "Il gioco aggiunge lo slot quando carica la partita."
+
+#: src/es1save/editor/run_pages.py
+msgid "The game applies only the first handicap of the list. The other handicaps are a record of the earlier handicaps of the run. A new handicap goes to the top of the list, as in the game. After system 5, no handicap is active."
+msgstr "Il gioco applica solo il primo handicap della lista. Gli altri registrano gli handicap precedenti della partita. Un nuovo handicap va in cima alla lista, come nel gioco. Dopo il sistema 5 nessun handicap è attivo."
+
+#: src/es1save/editor/run_pages.py
+msgid "This run"
+msgstr "Questa partita"
+
+#: src/es1save/editor/run_pages.py
+msgid "Difficulty"
+msgstr "Difficoltà"
+
+#: src/es1save/editor/run_pages.py
+msgid "Sector"
+msgstr "Settore"
+
+#. TRANSLATORS: the column of the location in the map of the sector, as in "2 of 5"
+#: src/es1save/editor/run_pages.py
+msgid "Location"
+msgstr "Luogo"
+
+#. TRANSLATORS: the column of the location in the map of the sector, as in "2 of 5"
+#: src/es1save/editor/run_pages.py
+#, python-format
+msgid "%(column)d of %(columns)d"
+msgstr "%(column)d di %(columns)d"
+
+#: src/es1save/editor/run_pages.py
+#: src/es1save/editor/window.py
+msgid "HARDCORE RUN"
+msgstr "PARTITA HARDCORE"
+
+#: src/es1save/editor/run_pages.py
+#: src/es1save/editor/window.py
+msgid "CURRENT RUN"
+msgstr "PARTITA IN CORSO"
+
+#: src/es1save/editor/run_pages.py
+msgid "This run has not started yet. The game gives the ship its equipment when the run starts. Until then, only the bonus gear can be changed."
+msgstr "Questa partita non è ancora iniziata. Il gioco dà l'equipaggiamento alla nave all'inizio della partita. Fino ad allora si può cambiare solo l'equipaggiamento bonus."
+
+#: src/es1save/editor/run_pages.py
+msgid "Ship"
+msgstr "Nave"
+
+#: src/es1save/editor/run_pages.py
+#, python-format
+msgid "Hull (%)"
+msgstr "Scafo (%)"
+
+#: src/es1save/editor/run_pages.py
+msgid "HANDICAPS"
+msgstr "HANDICAP"
+
+#: src/es1save/editor/run_pages.py
+msgid "The run has no handicaps."
+msgstr "La partita non ha handicap."
+
+#: src/es1save/editor/run_pages.py
+msgid "No handicap is active: the run is past system 5."
+msgstr "Nessun handicap è attivo: la partita ha superato il sistema 5."
+
+#: src/es1save/editor/run_pages.py
+msgid "ACTIVE"
+msgstr "ATTIVO"
+
+#: src/es1save/editor/run_pages.py
+msgid "Add handicap"
+msgstr "Aggiungi handicap"
+
+#: src/es1save/editor/run_pages.py
+msgid "The game's data is not available, so the editor cannot offer handicaps."
+msgstr "I dati del gioco non sono disponibili, quindi l'editor non può offrire handicap."
+
+#: src/es1save/editor/run_pages.py
+msgid "BUFFS (SHIP UPGRADES)"
+msgstr "POTENZIAMENTI NAVE"
+
+#: src/es1save/editor/run_pages.py
+#: src/es1save/run.py
+msgid "Buff"
+msgstr "Potenziamento"
+
+#: src/es1save/editor/run_pages.py
+msgid "Lifetime"
+msgstr "Durata"
+
+#: src/es1save/editor/run_pages.py
+msgid "Time left (s)"
+msgstr "Tempo rimasto (s)"
+
+#: src/es1save/editor/run_pages.py
+msgid "The run has no buffs."
+msgstr "La partita non ha potenziamenti nave."
+
+#: src/es1save/editor/run_pages.py
+msgid "The game's data is not available, so the editor cannot offer buffs."
+msgstr "I dati del gioco non sono disponibili, quindi l'editor non può offrire potenziamenti."
+
+#: src/es1save/editor/run_pages.py
+msgid "Add buff"
+msgstr "Aggiungi potenziamento"
+
+#: src/es1save/editor/run_pages.py
+msgid "The game installs a new buff when it loads the run. A timed buff starts with its full time."
+msgstr "Il gioco installa un nuovo potenziamento quando carica la partita. Un potenziamento a tempo inizia con tutta la sua durata."
+
+#: src/es1save/editor/settings.py
+msgid "Game"
+msgstr "Gioco"
+
+#: src/es1save/editor/settings.py
+msgid "Saves"
+msgstr "Salvataggi"
+
+#: src/es1save/editor/settings.py
+msgid "Appearance"
+msgstr "Aspetto"
+
+#: src/es1save/editor/settings.py
+msgid "Everspace-esque"
+msgstr "Stile Everspace"
+
+#: src/es1save/editor/settings.py
+msgid "System Theme"
+msgstr "Tema di sistema"
+
+#: src/es1save/editor/settings.py
+#: src/es1save/editor/window.py
+msgid "Settings"
+msgstr "Impostazioni"
+
+#: src/es1save/editor/settings.py
+msgid "GAME FOLDER"
+msgstr "CARTELLA DEL GIOCO"
+
+#: src/es1save/editor/settings.py
+msgid "Not found"
+msgstr "Non trovata"
+
+#: src/es1save/editor/settings.py
+msgid "Manually selected"
+msgstr "Scelta manualmente"
+
+#: src/es1save/editor/settings.py
+msgid "Autodetected"
+msgstr "Rilevata automaticamente"
+
+#: src/es1save/editor/settings.py
+msgid "Unable to detect game folder"
+msgstr "Impossibile rilevare la cartella del gioco"
+
+#: src/es1save/editor/settings.py
+msgid "Choose…"
+msgstr "Scegli…"
+
+#: src/es1save/editor/settings.py
+msgid "Detect"
+msgstr "Rileva"
+
+#: src/es1save/editor/settings.py
+msgid "GAME DATA CACHE"
+msgstr "CACHE DEI DATI DI GIOCO"
+
+#: src/es1save/editor/settings.py
+msgid "The item names, perks, glyphs and icons come from the game files. After an update of the game, rebuild the cache to get the latest version."
+msgstr "I nomi degli oggetti, i benefici, i glifi e le icone vengono dai file del gioco. Dopo un aggiornamento del gioco, ricrea la cache per avere l'ultima versione."
+
+#: src/es1save/editor/settings.py
+msgid "Rebuild cache"
+msgstr "Ricrea la cache"
+
+#: src/es1save/editor/settings.py
+#, python-format
+msgid "The editor was started with %s instead."
+msgstr "L'editor è stato avviato invece con %s."
+
+#: src/es1save/editor/settings.py
+msgid "CACHE LOCATION"
+msgstr "POSIZIONE DELLA CACHE"
+
+#: src/es1save/editor/settings.py
+msgid "Open folder"
+msgstr "Apri cartella"
+
+#: src/es1save/editor/settings.py
+msgid "OPENING SAVES"
+msgstr "APERTURA DEI SALVATAGGI"
+
+#: src/es1save/editor/settings.py
+msgid "Open Dialog Location"
+msgstr "Cartella della finestra Apri"
+
+#: src/es1save/editor/settings.py
+msgid "Detect Game Saves"
+msgstr "Rileva i salvataggi del gioco"
+
+#: src/es1save/editor/settings.py
+msgid "BACKUPS"
+msgstr "COPIE DI SICUREZZA"
+
+#: src/es1save/editor/settings.py
+msgid "Back up a save before replacing it"
+msgstr "Fai una copia di un salvataggio prima di sostituirlo"
+
+#: src/es1save/editor/settings.py
+msgid "The editor puts the backup copies in this folder."
+msgstr "L'editor mette le copie di sicurezza in questa cartella."
+
+#: src/es1save/editor/settings.py
+msgid "Default folder"
+msgstr "Cartella predefinita"
+
+#: src/es1save/editor/settings.py
+msgid "Every copy"
+msgstr "Tutte le copie"
+
+#: src/es1save/editor/settings.py
+#, python-format
+msgid "The newest %d"
+msgstr "Le %d più recenti"
+
+#: src/es1save/editor/settings.py
+msgid "Number of backups to keep for each save"
+msgstr "Numero di copie da tenere per ogni salvataggio"
+
+#: src/es1save/editor/settings.py
+msgid "LANGUAGE"
+msgstr "LINGUA"
+
+#: src/es1save/editor/settings.py
+#, python-format
+msgid "Same as the game (%s)"
+msgstr "Come il gioco (%s)"
+
+#: src/es1save/editor/settings.py
+msgid "Language"
+msgstr "Lingua"
+
+#: src/es1save/editor/settings.py
+msgid "Rebuild the cache to read the translations from the game."
+msgstr "Ricrea la cache per leggere le traduzioni dal gioco."
+
+#: src/es1save/editor/settings.py
+msgid "COLOURS"
+msgstr "COLORI"
+
+#: src/es1save/editor/settings.py
+msgid "Theme"
+msgstr "Tema"
+
+#: src/es1save/editor/settings.py
+msgid "APPLICATIONS MENU"
+msgstr "MENU DELLE APPLICAZIONI"
+
+#: src/es1save/editor/settings.py
+msgid "Create a desktop file for the editor. This adds the editor to the applications menu of most desktops. GNOME Shell needs it to show the icon of the window."
+msgstr "Crea un file desktop per l'editor. Questo aggiunge l'editor al menu delle applicazioni della maggior parte dei desktop. GNOME Shell ne ha bisogno per mostrare l'icona della finestra."
+
+#: src/es1save/editor/settings.py
+msgid "Create desktop file"
+msgstr "Crea file desktop"
+
+#: src/es1save/editor/settings.py
+msgid "The editor can add only the es1save-editor command"
+msgstr "L'editor può aggiungere solo il comando es1save-editor"
+
+#: src/es1save/editor/settings.py
+msgid "Choose a folder"
+msgstr "Scegli una cartella"
+
+#: src/es1save/editor/settings.py
+msgid "Choose the folder Everspace is installed in"
+msgstr "Scegli la cartella in cui è installato Everspace"
+
+#: src/es1save/editor/settings.py
+msgid "That is not Everspace"
+msgstr "Questo non è Everspace"
+
+#: src/es1save/editor/settings.py
+#, python-format
+msgid "%s is not an Everspace installation, and is not in one."
+msgstr "%s non è un'installazione di Everspace e non si trova in una."
+
+#: src/es1save/editor/settings.py
+msgid "Everspace was not found"
+msgstr "Everspace non trovato"
+
+#: src/es1save/editor/settings.py
+msgid "It is not in a place where Steam or GOG put it."
+msgstr "Non si trova in una posizione in cui lo installano Steam o GOG."
+
+#: src/es1save/editor/settings.py
+msgid "The editor keeps the folder that you chose."
+msgstr "L'editor mantiene la cartella che hai scelto."
+
+#: src/es1save/editor/settings.py
+#, python-format
+msgid "Could not open %(folder)s: %(error)s"
+msgstr "Impossibile aprire %(folder)s: %(error)s"
+
+#: src/es1save/editor/settings.py
+#, python-format
+msgid "Could not add it: %s"
+msgstr "Impossibile aggiungerlo: %s"
+
+#: src/es1save/editor/settings.py
+#, python-format
+msgid "Added as %s."
+msgstr "Aggiunto come %s."
+
+#: src/es1save/editor/settings.py
+#, python-format
+msgid "Added as %s, without an icon: the editor did not read the game's icons yet."
+msgstr "Aggiunto come %s, senza icona: l'editor non ha ancora letto le icone del gioco."
+
+#: src/es1save/editor/window.py
+msgid "Everspace save editor"
+msgstr "Editor dei salvataggi di Everspace"
+
+#: src/es1save/editor/window.py
+msgid "EVERSPACE SAVE EDITOR"
+msgstr "EDITOR DEI SALVATAGGI DI EVERSPACE"
+
+#: src/es1save/editor/window.py
+msgid "Open…"
+msgstr "Apri…"
+
+#: src/es1save/editor/window.py
+msgid "Ctrl+O"
+msgstr "Ctrl+O"
+
+#: src/es1save/editor/window.py
+msgid "Save"
+msgstr "Salva"
+
+#: src/es1save/editor/window.py
+msgid "Ctrl+S"
+msgstr "Ctrl+S"
+
+#: src/es1save/editor/window.py
+msgid "About"
+msgstr "Informazioni"
+
+#: src/es1save/editor/window.py
+msgid "Menu"
+msgstr "Menu"
+
+#: src/es1save/editor/window.py
+msgid "No saves open"
+msgstr "Nessun salvataggio aperto"
+
+#: src/es1save/editor/window.py
+#, python-format
+msgid "unsaved changes in %s"
+msgstr "modifiche non salvate in %s"
+
+#: src/es1save/editor/window.py
+#, python-format
+msgid "Version %s"
+msgstr "Versione %s"
+
+#: src/es1save/editor/window.py
+msgid "Open the saves…"
+msgstr "Apri i salvataggi…"
+
+#: src/es1save/editor/window.py
+msgid "Open an Everspace save"
+msgstr "Apri un salvataggio di Everspace"
+
+#: src/es1save/editor/window.py
+msgid "Everspace saves"
+msgstr "Salvataggi di Everspace"
+
+#: src/es1save/editor/window.py
+#, python-format
+msgid "Loading %s…"
+msgstr "Caricamento di %s…"
+
+#: src/es1save/editor/window.py
+#, python-format
+msgid "Could not open %(file)s: %(error)s"
+msgstr "Impossibile aprire %(file)s: %(error)s"
+
+#: src/es1save/editor/window.py
+#, python-format
+msgid "Opened %s"
+msgstr "Aperto %s"
+
+#: src/es1save/editor/window.py
+msgid "Saving…"
+msgstr "Salvataggio…"
+
+#: src/es1save/editor/window.py
+#, python-format
+msgid "Saving failed: %s"
+msgstr "Salvataggio non riuscito: %s"
+
+#: src/es1save/editor/window.py
+#, python-format
+msgid "Saved  (the previous files are kept as %s)"
+msgstr "Salvato  (i file precedenti sono tenuti come %s)"
+
+#: src/es1save/editor/window.py
+msgid "Saved"
+msgstr "Salvato"
+
+#: src/es1save/editor/window.py
+msgid "Cancel"
+msgstr "Annulla"
+
+#: src/es1save/editor/window.py
+msgid "Discard unsaved changes?"
+msgstr "Scartare le modifiche non salvate?"
+
+#: src/es1save/editor/window.py
+msgid "The open saves have changes that are not saved."
+msgstr "I salvataggi aperti hanno modifiche non salvate."
+
+#: src/es1save/editor/window.py
+msgid "Discard"
+msgstr "Scarta"
+
+#: src/es1save/editor/window.py
+msgid "Everspace Save Editor"
+msgstr "Editor dei salvataggi di Everspace"
+
+#: src/es1save/editor/window.py
+msgid "Pilot"
+msgstr "Pilota"
+
+#: src/es1save/editor/window.py
+msgid "Ships"
+msgstr "Navi"
+
+#: src/es1save/editor/window.py
+msgid "Perks"
+msgstr "Benefici"
+
+#: src/es1save/editor/window.py
+msgid "Blueprints"
+msgstr "Progetti"
+
+#: src/es1save/editor/window.py
+msgid "Glyphs and enhancements"
+msgstr "Glifi e miglioramenti"
+
+#: src/es1save/editor/window.py
+msgid "Run"
+msgstr "Partita"
+
+#: src/es1save/editor/window.py
+msgid "Loadout"
+msgstr "Configurazione"
+
+#: src/es1save/editor/window.py
+msgid "Bonus gear"
+msgstr "Equipaggiamento bonus"
+
+#: src/es1save/profile.py
+#, python-format
+msgid "Level %d"
+msgstr "Livello %d"
+
+#: src/es1save/profile.py
+msgid "The enhancement is locked."
+msgstr "Il miglioramento è bloccato."
+
+#: src/es1save/profile.py
+msgid "The enhancement is not for this ship."
+msgstr "Il miglioramento non è per questa nave."
+
+#: src/es1save/profile.py
+#, python-format
+msgid "This slot is locked. The perks unlock %d slot."
+msgid_plural "This slot is locked. The perks unlock %d slots."
+msgstr[0] "Questo slot è bloccato. I benefici sbloccano %d slot."
+msgstr[1] "Questo slot è bloccato. I benefici sbloccano %d slot."
+
+#: src/es1save/run.py
+msgid "Primary weapon"
+msgstr "Arma primaria"
+
+#: src/es1save/run.py
+msgid "Secondary weapon"
+msgstr "Arma secondaria"
+
+#: src/es1save/run.py
+msgid "Device"
+msgstr "Dispositivo"
+
+#: src/es1save/run.py
+msgid "Consumable"
+msgstr "Consumabile"
+
+#: src/es1save/run.py
+msgid "Mod"
+msgstr "Mod"
+
+#: src/es1save/run.py
+msgid "Primary weapons"
+msgstr "Armi primarie"
+
+#: src/es1save/run.py
+msgid "Secondary weapons"
+msgstr "Armi secondarie"
+
+#: src/es1save/run.py
+msgid "Devices"
+msgstr "Dispositivi"
+
+#: src/es1save/run.py
+msgid "Consumables"
+msgstr "Consumabili"
