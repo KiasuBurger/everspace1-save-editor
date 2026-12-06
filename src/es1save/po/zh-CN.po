@@ -1,0 +1,1038 @@
+# The texts of the es1save editor, in Simplified Chinese.
+msgid ""
+msgstr ""
+"Project-Id-Version: es1save\n"
+"Language: zh-CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/es1save/editor/__init__.py
+msgid "Free software under the GNU General Public License, version 3 or later."
+msgstr "依据 GNU 通用公共许可证第 3 版或更高版本发布的自由软件。"
+
+#: src/es1save/editor/application.py
+msgid "The game was not found: names and limits are not available."
+msgstr "未找到游戏：名称和上限不可用。"
+
+#: src/es1save/editor/application.py
+#, python-format
+msgid "Reading the game's data from %s…"
+msgstr "正在从 %s 读取游戏数据…"
+
+#: src/es1save/editor/application.py
+#, python-format
+msgid "Could not read the game's data: %s"
+msgstr "无法读取游戏数据：%s"
+
+#: src/es1save/editor/application.py
+#, python-format
+msgid "Could not read the game's icons: %s"
+msgstr "无法读取游戏图标：%s"
+
+#: src/es1save/editor/application.py
+#, python-format
+msgid "Read the game's files from %s"
+msgstr "已从 %s 读取游戏文件"
+
+#: src/es1save/editor/bonus_page.py
+msgid "BONUS GEAR"
+msgstr "额外装备"
+
+#: src/es1save/editor/bonus_page.py
+msgid "The gear that the run starts with: the offer that the pilot chose on the Bonus Gear screen, then random resources. The game reads it only for a run that has not started yet."
+msgstr "本局开始时的装备：飞行员在额外装备界面选择的方案，然后是随机资源。游戏只在尚未开始的一局中读取它。"
+
+#: src/es1save/editor/bonus_page.py
+msgid "ITEMS"
+msgstr "物品"
+
+#: src/es1save/editor/bonus_page.py
+#, python-format
+msgid "At its level, the Bonus gear perk gives an offer of %d entry. An entry can be an item or a resource."
+msgid_plural "At its level, the Bonus gear perk gives an offer of %d entries. An entry can be an item or a resource."
+msgstr[0] "在当前等级，额外装备优化模块提供 %d 项。每项可以是物品或资源。"
+
+#: src/es1save/editor/bonus_page.py
+#: src/es1save/editor/loadout_page.py
+#, python-format
+msgid "Tier %d"
+msgstr "级别 %d"
+
+#: src/es1save/editor/bonus_page.py
+#: src/es1save/editor/loadout_page.py
+msgid "Empty slot: click to add an item"
+msgstr "空槽位：点击以添加物品"
+
+#: src/es1save/editor/bonus_page.py
+#: src/es1save/editor/loadout_page.py
+msgid "RESOURCES"
+msgstr "资源"
+
+#: src/es1save/editor/bonus_page.py
+#: src/es1save/editor/loadout_page.py
+msgid ""
+"Select an item to see and change it.\n"
+"Click an empty slot to add one."
+msgstr ""
+"选择一个物品以查看和修改。\n"
+"点击空槽位以添加物品。"
+
+#: src/es1save/editor/bonus_page.py
+#: src/es1save/editor/loadout_page.py
+#: src/es1save/run.py
+msgid "Resource"
+msgstr "资源"
+
+#: src/es1save/editor/bonus_page.py
+#: src/es1save/editor/loadout_page.py
+msgid "Amount"
+msgstr "数量"
+
+#: src/es1save/editor/bonus_page.py
+#: src/es1save/editor/loadout_page.py
+msgid "EMPTY SLOT"
+msgstr "空槽位"
+
+#: src/es1save/editor/bonus_page.py
+#, python-format
+msgid "Bonus item %d"
+msgstr "额外物品 %d"
+
+#: src/es1save/editor/bonus_page.py
+#: src/es1save/editor/loadout_page.py
+msgid "The game's data is not available, so the editor cannot offer items."
+msgstr "游戏数据不可用，因此编辑器无法提供物品。"
+
+#: src/es1save/editor/bonus_page.py
+#: src/es1save/editor/loadout_page.py
+msgid "Add"
+msgstr "添加"
+
+#: src/es1save/editor/bonus_page.py
+#: src/es1save/editor/loadout_page.py
+msgid "Item"
+msgstr "物品"
+
+#: src/es1save/editor/bonus_page.py
+#: src/es1save/editor/loadout_page.py
+#, python-format
+msgid "%d for each slot"
+msgid_plural "%d for each slot"
+msgstr[0] "每个槽位 %d"
+
+#: src/es1save/editor/bonus_page.py
+#: src/es1save/editor/loadout_page.py
+#: src/es1save/editor/run_pages.py
+msgid "Remove"
+msgstr "移除"
+
+#: src/es1save/editor/document.py
+#, python-format
+msgid "%(file)s is not an Everspace save (it holds %(kind)s)"
+msgstr "%(file)s 不是 Everspace 存档（其中包含 %(kind)s）"
+
+#: src/es1save/editor/document.py
+msgid "no save class"
+msgstr "没有存档类"
+
+#: src/es1save/editor/document.py
+#, python-format
+msgid "no Everspace saves in %s"
+msgstr "%s 中没有 Everspace 存档"
+
+#: src/es1save/editor/loadout_page.py
+#, python-format
+msgid "The ship of the run holds %(limit)d. The game keeps a larger amount from the save, but the ship usually collects no more until it has less than %(limit)d."
+msgstr "本局船舰的容量为 %(limit)d。游戏会保留存档中更多的数量，但船舰通常在少于 %(limit)d 之前不会再收集。"
+
+#: src/es1save/editor/loadout_page.py
+#, python-format
+msgid "%d mod"
+msgid_plural "%d mods"
+msgstr[0] "%d 个修改器"
+
+#: src/es1save/editor/loadout_page.py
+msgid "The editor cannot tell how many slots the ship has: the perks are not open, or the game data does not have the slots of this ship."
+msgstr "编辑器无法确定船舰的槽位数：优化模块未打开，或游戏数据中没有此船舰的槽位。"
+
+#: src/es1save/editor/loadout_page.py
+msgid "EQUIPPED"
+msgstr "已配备"
+
+#: src/es1save/editor/loadout_page.py
+msgid "(MORE ITEMS THAN SLOTS)"
+msgstr "（物品多于槽位）"
+
+#: src/es1save/editor/loadout_page.py
+msgid "Ship limit"
+msgstr "船舰上限"
+
+#: src/es1save/editor/loadout_page.py
+#, python-format
+msgid "%(slots)s, slot %(slot)d"
+msgstr "%(slots)s，槽位 %(slot)d"
+
+#: src/es1save/editor/loadout_page.py
+msgid "Ammo"
+msgstr "弹药"
+
+#: src/es1save/editor/loadout_page.py
+#, python-format
+msgid "TIER %d"
+msgstr "级别 %d"
+
+#: src/es1save/editor/loadout_page.py
+msgid "ATTRIBUTES"
+msgstr "属性"
+
+#: src/es1save/editor/loadout_page.py
+#, python-format
+msgid "The editor cannot calculate what %s does."
+msgstr "编辑器无法计算 %s 的效果。"
+
+#: src/es1save/editor/loadout_page.py
+#, python-format
+msgid "MODS  (%(installed)d OF %(limit)d)"
+msgstr "修改器  （%(installed)d / %(limit)d）"
+
+#: src/es1save/editor/loadout_page.py
+msgid "Remove this mod"
+msgstr "移除此修改器"
+
+#: src/es1save/editor/loadout_page.py
+msgid "Add mod"
+msgstr "添加修改器"
+
+#: src/es1save/editor/loadout_page.py
+msgid "No mods fit this item."
+msgstr "没有适合此物品的修改器。"
+
+#: src/es1save/editor/loadout_page.py
+#, python-format
+msgid "(tier %d)"
+msgstr "（级别 %d）"
+
+#: src/es1save/editor/pilot_pages.py
+msgid "DNA fragments"
+msgstr "DNA片段"
+
+#: src/es1save/editor/pilot_pages.py
+msgid "Runs"
+msgstr "局数"
+
+#: src/es1save/editor/pilot_pages.py
+msgid "Wins"
+msgstr "胜利数"
+
+#: src/es1save/editor/pilot_pages.py
+msgid "Kills"
+msgstr "歼敌数"
+
+#: src/es1save/editor/pilot_pages.py
+msgid "Most kills in a run"
+msgstr "单局最多歼敌"
+
+#: src/es1save/editor/pilot_pages.py
+msgid "Most credits"
+msgstr "最多货币"
+
+#: src/es1save/editor/pilot_pages.py
+msgid "Furthest sector"
+msgstr "最远星区"
+
+#: src/es1save/editor/pilot_pages.py
+msgid "Credits picked up"
+msgstr "拾取的货币"
+
+#: src/es1save/editor/pilot_pages.py
+#: src/es1save/editor/run_pages.py
+msgid "Playing time"
+msgstr "游戏时长"
+
+#: src/es1save/editor/pilot_pages.py
+msgid "Saved by game version"
+msgstr "保存时的游戏版本"
+
+#: src/es1save/editor/pilot_pages.py
+msgid "PRIMARY WEAPONS"
+msgstr "主武器"
+
+#: src/es1save/editor/pilot_pages.py
+msgid "SECONDARY WEAPONS"
+msgstr "副武器"
+
+#: src/es1save/editor/pilot_pages.py
+msgid "DEVICES"
+msgstr "装置"
+
+#: src/es1save/editor/pilot_pages.py
+msgid "CONSUMABLES"
+msgstr "消耗品"
+
+#: src/es1save/editor/pilot_pages.py
+msgid "MODS"
+msgstr "修改器"
+
+#: src/es1save/editor/pilot_pages.py
+msgid "GLYPHS"
+msgstr "符文"
+
+#: src/es1save/editor/pilot_pages.py
+msgid "SUB-ROUTINES"
+msgstr "子程序"
+
+#: src/es1save/editor/pilot_pages.py
+#, python-format
+msgid "%(hours)d h %(minutes)02d min"
+msgstr "%(hours)d小时%(minutes)02d分钟"
+
+#: src/es1save/editor/pilot_pages.py
+msgid "The game gives a regular run the starting loadout that the pilot chose for the ship, when the run starts. The run save does not record the loadout, so a change has no effect on a run that started. A hardcore run always starts with loadout A."
+msgstr "普通局开始时，游戏会给船舰飞行员所选的初始武备。本局存档不记录武备，因此修改对已开始的一局无效。骨灰玩家局总是以武备 A 开始。"
+
+#: src/es1save/editor/pilot_pages.py
+#, python-format
+msgid "Loadout %s"
+msgstr "武备 %s"
+
+#: src/es1save/editor/pilot_pages.py
+#, python-format
+msgid "(locked: reach sector %d with this ship to unlock it)"
+msgstr "（锁定：用此船舰到达星区 %d 即可解锁）"
+
+#: src/es1save/editor/pilot_pages.py
+#: src/es1save/editor/window.py
+msgid "PILOT"
+msgstr "飞行员"
+
+#: src/es1save/editor/pilot_pages.py
+msgid "Name"
+msgstr "名称"
+
+#: src/es1save/editor/pilot_pages.py
+msgid "Viridian Energy"
+msgstr "铬绿能"
+
+#: src/es1save/editor/pilot_pages.py
+msgid "RECORDS"
+msgstr "记录"
+
+#: src/es1save/editor/pilot_pages.py
+msgid "PERKS"
+msgstr "优化模块"
+
+#: src/es1save/editor/pilot_pages.py
+msgid "A level of a perk is bought in one step or in several. Setting the level clears the steps towards the next level. A perk that is bought opens the perks after it, as in the hangar."
+msgstr "优化模块的一个等级可一步或分几步购买。设置等级会清除通往下一等级的步数。购买的优化模块会开放其后的优化模块，与机库中相同。"
+
+#: src/es1save/editor/pilot_pages.py
+msgid "HARDCORE PERKS"
+msgstr "骨灰玩家优化模块"
+
+#: src/es1save/editor/pilot_pages.py
+msgid "A hardcore run has its own perks. The pilot's perks do not change them. The run starts with each perk at its hardcore level, and the ship gets its slots and values from these perks. The page shows the perks for all ships and the perks for the run's ship. The perks of the other ships have no effect on the run."
+msgstr "骨灰玩家局有自己的优化模块，飞行员的优化模块不会改变它们。本局开始时每个优化模块处于骨灰玩家等级，船舰的槽位和数值来自这些优化模块。本页显示所有船舰通用的优化模块和本局船舰的优化模块。其他船舰的优化模块对本局无效。"
+
+#: src/es1save/editor/pilot_pages.py
+msgid "This save has no perks."
+msgstr "此存档没有优化模块。"
+
+#: src/es1save/editor/pilot_pages.py
+msgid "The game's data is not available, so the levels of the perks are not known."
+msgstr "游戏数据不可用，因此不知道优化模块的等级。"
+
+#: src/es1save/editor/pilot_pages.py
+msgid "Buy every level of every perk"
+msgstr "购买所有优化模块的所有等级"
+
+#: src/es1save/editor/pilot_pages.py
+msgid "Reset all perks to the hardcore starting values"
+msgstr "将所有优化模块重置为骨灰玩家初始值"
+
+#: src/es1save/editor/pilot_pages.py
+msgid "Credits spent on perks in this run"
+msgstr "本局在优化模块上花费的货币"
+
+#: src/es1save/editor/pilot_pages.py
+msgid "ALL SHIPS"
+msgstr "所有船舰"
+
+#: src/es1save/editor/pilot_pages.py
+msgid "Unlocked"
+msgstr "已解锁"
+
+#: src/es1save/editor/pilot_pages.py
+#, python-format
+msgid "of %d"
+msgstr "/ %d"
+
+#: src/es1save/editor/pilot_pages.py
+#, python-format
+msgid "(hardcore %d)"
+msgstr "（骨灰玩家 %d）"
+
+#: src/es1save/editor/pilot_pages.py
+#, python-format
+msgid "of %d step"
+msgid_plural "of %d steps"
+msgstr[0] "/ %d 步"
+
+#: src/es1save/editor/pilot_pages.py
+#, python-format
+msgid "Base %s"
+msgstr "基础 %s"
+
+#: src/es1save/editor/pilot_pages.py
+#, python-format
+msgid "Next level: %s"
+msgstr "下一等级：%s"
+
+#: src/es1save/editor/pilot_pages.py
+msgid "Last level"
+msgstr "最高等级"
+
+#: src/es1save/editor/pilot_pages.py
+#, python-format
+msgid "Bought every level of %d perk"
+msgid_plural "Bought every level of %d perks"
+msgstr[0] "已购买 %d 个优化模块的所有等级"
+
+#: src/es1save/editor/pilot_pages.py
+msgid "Buy every perk?"
+msgstr "购买所有优化模块？"
+
+#: src/es1save/editor/pilot_pages.py
+msgid "Every perk is unlocked and set to its last level."
+msgstr "所有优化模块都会解锁并设为最高等级。"
+
+#: src/es1save/editor/pilot_pages.py
+msgid "Buy all"
+msgstr "全部购买"
+
+#: src/es1save/editor/pilot_pages.py
+#, python-format
+msgid "Reset %d perk to the hardcore starting values"
+msgid_plural "Reset %d perks to the hardcore starting values"
+msgstr[0] "已将 %d 个优化模块重置为骨灰玩家初始值"
+
+#: src/es1save/editor/pilot_pages.py
+msgid "Reset all perks?"
+msgstr "重置所有优化模块？"
+
+#: src/es1save/editor/pilot_pages.py
+msgid "Every perk is unlocked and set to the level that a hardcore run starts with. The steps towards the next level are cleared."
+msgstr "所有优化模块都会解锁并设为骨灰玩家局的初始等级。通往下一等级的步数会被清除。"
+
+#: src/es1save/editor/pilot_pages.py
+msgid "Reset perks"
+msgstr "重置优化模块"
+
+#: src/es1save/editor/pilot_pages.py
+msgid "BLUEPRINTS"
+msgstr "设计图"
+
+#: src/es1save/editor/pilot_pages.py
+msgid "The items the hangar can give as blueprints at the start of a run."
+msgstr "每局开始时机库可作为设计图提供的物品。"
+
+#: src/es1save/editor/pilot_pages.py
+msgid "Unlock all"
+msgstr "全部解锁"
+
+#: src/es1save/editor/pilot_pages.py
+msgid "Lock all"
+msgstr "全部锁定"
+
+#. TRANSLATORS: a section and how many of its things are unlocked, as in "Weapons  (3 of 20)"
+#: src/es1save/editor/pilot_pages.py
+#, python-format
+msgid "%(section)s  (%(on)d of %(all)d)"
+msgstr "%(section)s  （%(on)d / %(all)d）"
+
+#: src/es1save/editor/pilot_pages.py
+msgid "OTHERS IN THE SAVE"
+msgstr "存档中的其他项"
+
+#: src/es1save/editor/pilot_pages.py
+msgid "SHIPS"
+msgstr "船舰"
+
+#: src/es1save/editor/pilot_pages.py
+msgid "The game has a step that unlocks the starter perks of a ship (UnlockStarterPerksForShip). The editor does not do that step when it unlocks a ship. If perks of the ship stay locked, unlock them on the Perks page.\n"
+msgstr "游戏中有一个解锁船舰初始优化模块的步骤（UnlockStarterPerksForShip）。编辑器解锁船舰时不执行此步骤。如果船舰的优化模块仍为锁定，请在优化模块页面解锁。\n"
+
+#: src/es1save/editor/pilot_pages.py
+#, python-format
+msgid "%d run"
+msgid_plural "%d runs"
+msgstr[0] "%d 局"
+
+#: src/es1save/editor/pilot_pages.py
+msgid "ENHANCEMENT SLOTS"
+msgstr "增强器槽位"
+
+#: src/es1save/editor/pilot_pages.py
+#, python-format
+msgid "ENHANCEMENT SLOTS: %(unlocked)d OF %(all)d UNLOCKED"
+msgstr "增强器槽位：已解锁 %(unlocked)d / %(all)d"
+
+#: src/es1save/editor/pilot_pages.py
+#, python-format
+msgid "STARTING LOADOUT: %(unlocked)d OF %(all)d UNLOCKED"
+msgstr "初始武备：已解锁 %(unlocked)d / %(all)d"
+
+#: src/es1save/editor/pilot_pages.py
+msgid "GLYPHS AND ENHANCEMENTS"
+msgstr "符文与增强器"
+
+#: src/es1save/editor/pilot_pages.py
+msgid "The hangar can give a glyph that is unlocked. The page does not show the handicaps of hardcore runs: the game does not lock or unlock them."
+msgstr "机库可以提供已解锁的符文。本页不显示骨灰玩家局的不利条件：游戏不会锁定或解锁它们。"
+
+#: src/es1save/editor/pilot_pages.py
+msgid "OTHERS"
+msgstr "其他"
+
+#: src/es1save/editor/run_pages.py
+msgid "Credits"
+msgstr "货币"
+
+#: src/es1save/editor/run_pages.py
+msgid "Fuel"
+msgstr "燃料"
+
+#: src/es1save/editor/run_pages.py
+msgid "The column of the location in the map of the sector, and the number of columns. A sector can have more than one location in a column. A path visits one location in each column, and some paths skip a column."
+msgstr "地点在星区地图中所在的列，以及列数。一列中可以有多个地点。路线在每列经过一个地点，有些路线会跳过一列。"
+
+#: src/es1save/editor/run_pages.py
+msgid "System ID"
+msgstr "星系 ID"
+
+#: src/es1save/editor/run_pages.py
+msgid "Location ID"
+msgstr "地点 ID"
+
+#: src/es1save/editor/run_pages.py
+msgid "The game added the slot. If you remove the buff, the slot stays."
+msgstr "此槽位由游戏添加。移除升级后槽位仍会保留。"
+
+#: src/es1save/editor/run_pages.py
+msgid "The game adds the slot when it loads the run."
+msgstr "游戏加载本局时会添加槽位。"
+
+#: src/es1save/editor/run_pages.py
+msgid "The game applies only the first handicap of the list. The other handicaps are a record of the earlier handicaps of the run. A new handicap goes to the top of the list, as in the game. After system 5, no handicap is active."
+msgstr "游戏只应用列表中的第一个不利条件。其他是本局早先不利条件的记录。新的不利条件会放在列表顶部，与游戏中相同。星系 5 之后，没有不利条件生效。"
+
+#: src/es1save/editor/run_pages.py
+msgid "This run"
+msgstr "本局"
+
+#: src/es1save/editor/run_pages.py
+msgid "Difficulty"
+msgstr "难度"
+
+#: src/es1save/editor/run_pages.py
+msgid "Sector"
+msgstr "星区"
+
+#. TRANSLATORS: the column of the location in the map of the sector, as in "2 of 5"
+#: src/es1save/editor/run_pages.py
+msgid "Location"
+msgstr "地点"
+
+#. TRANSLATORS: the column of the location in the map of the sector, as in "2 of 5"
+#: src/es1save/editor/run_pages.py
+#, python-format
+msgid "%(column)d of %(columns)d"
+msgstr "%(column)d / %(columns)d"
+
+#: src/es1save/editor/run_pages.py
+#: src/es1save/editor/window.py
+msgid "HARDCORE RUN"
+msgstr "骨灰玩家局"
+
+#: src/es1save/editor/run_pages.py
+#: src/es1save/editor/window.py
+msgid "CURRENT RUN"
+msgstr "当前一局"
+
+#: src/es1save/editor/run_pages.py
+msgid "This run has not started yet. The game gives the ship its equipment when the run starts. Until then, only the bonus gear can be changed."
+msgstr "本局尚未开始。游戏在开局时给船舰装备。在此之前只能修改额外装备。"
+
+#: src/es1save/editor/run_pages.py
+msgid "Ship"
+msgstr "船舰"
+
+#: src/es1save/editor/run_pages.py
+#, python-format
+msgid "Hull (%)"
+msgstr "船体（%）"
+
+#: src/es1save/editor/run_pages.py
+msgid "HANDICAPS"
+msgstr "不利条件"
+
+#: src/es1save/editor/run_pages.py
+msgid "The run has no handicaps."
+msgstr "本局没有不利条件。"
+
+#: src/es1save/editor/run_pages.py
+msgid "No handicap is active: the run is past system 5."
+msgstr "没有生效的不利条件：本局已过星系 5。"
+
+#: src/es1save/editor/run_pages.py
+msgid "ACTIVE"
+msgstr "生效"
+
+#: src/es1save/editor/run_pages.py
+msgid "Add handicap"
+msgstr "添加不利条件"
+
+#: src/es1save/editor/run_pages.py
+msgid "The game's data is not available, so the editor cannot offer handicaps."
+msgstr "游戏数据不可用，因此编辑器无法提供不利条件。"
+
+#: src/es1save/editor/run_pages.py
+msgid "BUFFS (SHIP UPGRADES)"
+msgstr "船舰升级"
+
+#: src/es1save/editor/run_pages.py
+#: src/es1save/run.py
+msgid "Buff"
+msgstr "升级"
+
+#: src/es1save/editor/run_pages.py
+msgid "Lifetime"
+msgstr "持续"
+
+#: src/es1save/editor/run_pages.py
+msgid "Time left (s)"
+msgstr "剩余时间（秒）"
+
+#: src/es1save/editor/run_pages.py
+msgid "The run has no buffs."
+msgstr "本局没有船舰升级。"
+
+#: src/es1save/editor/run_pages.py
+msgid "The game's data is not available, so the editor cannot offer buffs."
+msgstr "游戏数据不可用，因此编辑器无法提供船舰升级。"
+
+#: src/es1save/editor/run_pages.py
+msgid "Add buff"
+msgstr "添加升级"
+
+#: src/es1save/editor/run_pages.py
+msgid "The game installs a new buff when it loads the run. A timed buff starts with its full time."
+msgstr "游戏加载本局时会安装新的升级。限时升级从完整时间开始。"
+
+#: src/es1save/editor/settings.py
+msgid "Game"
+msgstr "游戏"
+
+#: src/es1save/editor/settings.py
+msgid "Saves"
+msgstr "存档"
+
+#: src/es1save/editor/settings.py
+msgid "Appearance"
+msgstr "外观"
+
+#: src/es1save/editor/settings.py
+msgid "Everspace-esque"
+msgstr "Everspace 风格"
+
+#: src/es1save/editor/settings.py
+msgid "System Theme"
+msgstr "系统主题"
+
+#: src/es1save/editor/settings.py
+#: src/es1save/editor/window.py
+msgid "Settings"
+msgstr "设置"
+
+#: src/es1save/editor/settings.py
+msgid "GAME FOLDER"
+msgstr "游戏文件夹"
+
+#: src/es1save/editor/settings.py
+msgid "Not found"
+msgstr "未找到"
+
+#: src/es1save/editor/settings.py
+msgid "Manually selected"
+msgstr "手动选择"
+
+#: src/es1save/editor/settings.py
+msgid "Autodetected"
+msgstr "自动检测"
+
+#: src/es1save/editor/settings.py
+msgid "Unable to detect game folder"
+msgstr "无法检测到游戏文件夹"
+
+#: src/es1save/editor/settings.py
+msgid "Choose…"
+msgstr "选择…"
+
+#: src/es1save/editor/settings.py
+msgid "Detect"
+msgstr "检测"
+
+#: src/es1save/editor/settings.py
+msgid "GAME DATA CACHE"
+msgstr "游戏数据缓存"
+
+#: src/es1save/editor/settings.py
+msgid "The item names, perks, glyphs and icons come from the game files. After an update of the game, rebuild the cache to get the latest version."
+msgstr "物品名称、优化模块、符文和图标来自游戏文件。游戏更新后，请重建缓存以获取最新版本。"
+
+#: src/es1save/editor/settings.py
+msgid "Rebuild cache"
+msgstr "重建缓存"
+
+#: src/es1save/editor/settings.py
+#, python-format
+msgid "The editor was started with %s instead."
+msgstr "编辑器改为以 %s 启动。"
+
+#: src/es1save/editor/settings.py
+msgid "CACHE LOCATION"
+msgstr "缓存位置"
+
+#: src/es1save/editor/settings.py
+msgid "Open folder"
+msgstr "打开文件夹"
+
+#: src/es1save/editor/settings.py
+msgid "OPENING SAVES"
+msgstr "打开存档"
+
+#: src/es1save/editor/settings.py
+msgid "Open Dialog Location"
+msgstr "“打开”对话框的文件夹"
+
+#: src/es1save/editor/settings.py
+msgid "Detect Game Saves"
+msgstr "检测游戏存档"
+
+#: src/es1save/editor/settings.py
+msgid "BACKUPS"
+msgstr "备份"
+
+#: src/es1save/editor/settings.py
+msgid "Back up a save before replacing it"
+msgstr "替换存档前先备份"
+
+#: src/es1save/editor/settings.py
+msgid "The editor puts the backup copies in this folder."
+msgstr "编辑器将备份存放在此文件夹中。"
+
+#: src/es1save/editor/settings.py
+msgid "Default folder"
+msgstr "默认文件夹"
+
+#: src/es1save/editor/settings.py
+msgid "Every copy"
+msgstr "所有副本"
+
+#: src/es1save/editor/settings.py
+#, python-format
+msgid "The newest %d"
+msgstr "最新的 %d 个"
+
+#: src/es1save/editor/settings.py
+msgid "Number of backups to keep for each save"
+msgstr "每个存档保留的备份数"
+
+#: src/es1save/editor/settings.py
+msgid "LANGUAGE"
+msgstr "语言"
+
+#: src/es1save/editor/settings.py
+#, python-format
+msgid "Same as the game (%s)"
+msgstr "与游戏相同（%s）"
+
+#: src/es1save/editor/settings.py
+msgid "Language"
+msgstr "语言"
+
+#: src/es1save/editor/settings.py
+msgid "Rebuild the cache to read the translations from the game."
+msgstr "重建缓存以读取游戏中的翻译。"
+
+#: src/es1save/editor/settings.py
+msgid "COLOURS"
+msgstr "颜色"
+
+#: src/es1save/editor/settings.py
+msgid "Theme"
+msgstr "主题"
+
+#: src/es1save/editor/settings.py
+msgid "APPLICATIONS MENU"
+msgstr "应用程序菜单"
+
+#: src/es1save/editor/settings.py
+msgid "Create a desktop file for the editor. This adds the editor to the applications menu of most desktops. GNOME Shell needs it to show the icon of the window."
+msgstr "为编辑器创建桌面文件。这会将编辑器添加到大多数桌面的应用程序菜单。GNOME Shell 需要它来显示窗口图标。"
+
+#: src/es1save/editor/settings.py
+msgid "Create desktop file"
+msgstr "创建桌面文件"
+
+#: src/es1save/editor/settings.py
+msgid "The editor can add only the es1save-editor command"
+msgstr "编辑器只能添加 es1save-editor 命令"
+
+#: src/es1save/editor/settings.py
+msgid "Choose a folder"
+msgstr "选择文件夹"
+
+#: src/es1save/editor/settings.py
+msgid "Choose the folder Everspace is installed in"
+msgstr "选择 Everspace 的安装文件夹"
+
+#: src/es1save/editor/settings.py
+msgid "That is not Everspace"
+msgstr "这不是 Everspace"
+
+#: src/es1save/editor/settings.py
+#, python-format
+msgid "%s is not an Everspace installation, and is not in one."
+msgstr "%s 不是 Everspace 的安装目录，也不在其中。"
+
+#: src/es1save/editor/settings.py
+msgid "Everspace was not found"
+msgstr "未找到 Everspace"
+
+#: src/es1save/editor/settings.py
+msgid "It is not in a place where Steam or GOG put it."
+msgstr "它不在 Steam 或 GOG 的安装位置。"
+
+#: src/es1save/editor/settings.py
+msgid "The editor keeps the folder that you chose."
+msgstr "编辑器保留您选择的文件夹。"
+
+#: src/es1save/editor/settings.py
+#, python-format
+msgid "Could not open %(folder)s: %(error)s"
+msgstr "无法打开 %(folder)s：%(error)s"
+
+#: src/es1save/editor/settings.py
+#, python-format
+msgid "Could not add it: %s"
+msgstr "无法添加：%s"
+
+#: src/es1save/editor/settings.py
+#, python-format
+msgid "Added as %s."
+msgstr "已添加为 %s。"
+
+#: src/es1save/editor/settings.py
+#, python-format
+msgid "Added as %s, without an icon: the editor did not read the game's icons yet."
+msgstr "已添加为 %s，没有图标：编辑器尚未读取游戏图标。"
+
+#: src/es1save/editor/window.py
+msgid "Everspace save editor"
+msgstr "Everspace 存档编辑器"
+
+#: src/es1save/editor/window.py
+msgid "EVERSPACE SAVE EDITOR"
+msgstr "EVERSPACE 存档编辑器"
+
+#: src/es1save/editor/window.py
+msgid "Open…"
+msgstr "打开…"
+
+#: src/es1save/editor/window.py
+msgid "Ctrl+O"
+msgstr "Ctrl+O"
+
+#: src/es1save/editor/window.py
+msgid "Save"
+msgstr "保存"
+
+#: src/es1save/editor/window.py
+msgid "Ctrl+S"
+msgstr "Ctrl+S"
+
+#: src/es1save/editor/window.py
+msgid "About"
+msgstr "关于"
+
+#: src/es1save/editor/window.py
+msgid "Menu"
+msgstr "菜单"
+
+#: src/es1save/editor/window.py
+msgid "No saves open"
+msgstr "未打开存档"
+
+#: src/es1save/editor/window.py
+#, python-format
+msgid "unsaved changes in %s"
+msgstr "%s 中有未保存的更改"
+
+#: src/es1save/editor/window.py
+#, python-format
+msgid "Version %s"
+msgstr "版本 %s"
+
+#: src/es1save/editor/window.py
+msgid "Open the saves…"
+msgstr "打开存档…"
+
+#: src/es1save/editor/window.py
+msgid "Open an Everspace save"
+msgstr "打开 Everspace 存档"
+
+#: src/es1save/editor/window.py
+msgid "Everspace saves"
+msgstr "Everspace 存档"
+
+#: src/es1save/editor/window.py
+#, python-format
+msgid "Loading %s…"
+msgstr "正在加载 %s…"
+
+#: src/es1save/editor/window.py
+#, python-format
+msgid "Could not open %(file)s: %(error)s"
+msgstr "无法打开 %(file)s：%(error)s"
+
+#: src/es1save/editor/window.py
+#, python-format
+msgid "Opened %s"
+msgstr "已打开 %s"
+
+#: src/es1save/editor/window.py
+msgid "Saving…"
+msgstr "正在保存…"
+
+#: src/es1save/editor/window.py
+#, python-format
+msgid "Saving failed: %s"
+msgstr "保存失败：%s"
+
+#: src/es1save/editor/window.py
+#, python-format
+msgid "Saved  (the previous files are kept as %s)"
+msgstr "已保存  （旧文件保留为 %s）"
+
+#: src/es1save/editor/window.py
+msgid "Saved"
+msgstr "已保存"
+
+#: src/es1save/editor/window.py
+msgid "Cancel"
+msgstr "取消"
+
+#: src/es1save/editor/window.py
+msgid "Discard unsaved changes?"
+msgstr "放弃未保存的更改？"
+
+#: src/es1save/editor/window.py
+msgid "The open saves have changes that are not saved."
+msgstr "打开的存档有未保存的更改。"
+
+#: src/es1save/editor/window.py
+msgid "Discard"
+msgstr "放弃"
+
+#: src/es1save/editor/window.py
+msgid "Everspace Save Editor"
+msgstr "Everspace 存档编辑器"
+
+#: src/es1save/editor/window.py
+msgid "Pilot"
+msgstr "飞行员"
+
+#: src/es1save/editor/window.py
+msgid "Ships"
+msgstr "船舰"
+
+#: src/es1save/editor/window.py
+msgid "Perks"
+msgstr "优化模块"
+
+#: src/es1save/editor/window.py
+msgid "Blueprints"
+msgstr "设计图"
+
+#: src/es1save/editor/window.py
+msgid "Glyphs and enhancements"
+msgstr "符文与增强器"
+
+#: src/es1save/editor/window.py
+msgid "Run"
+msgstr "本局"
+
+#: src/es1save/editor/window.py
+msgid "Loadout"
+msgstr "武备"
+
+#: src/es1save/editor/window.py
+msgid "Bonus gear"
+msgstr "额外装备"
+
+#: src/es1save/profile.py
+#, python-format
+msgid "Level %d"
+msgstr "等级 %d"
+
+#: src/es1save/profile.py
+msgid "The enhancement is locked."
+msgstr "此增强器已锁定。"
+
+#: src/es1save/profile.py
+msgid "The enhancement is not for this ship."
+msgstr "此增强器不适用于此船舰。"
+
+#: src/es1save/profile.py
+#, python-format
+msgid "This slot is locked. The perks unlock %d slot."
+msgid_plural "This slot is locked. The perks unlock %d slots."
+msgstr[0] "此槽位已锁定。优化模块解锁 %d 个槽位。"
+
+#: src/es1save/run.py
+msgid "Primary weapon"
+msgstr "主武器"
+
+#: src/es1save/run.py
+msgid "Secondary weapon"
+msgstr "副武器"
+
+#: src/es1save/run.py
+msgid "Device"
+msgstr "装置"
+
+#: src/es1save/run.py
+msgid "Consumable"
+msgstr "消耗品"
+
+#: src/es1save/run.py
+msgid "Mod"
+msgstr "修改器"
+
+#: src/es1save/run.py
+msgid "Primary weapons"
+msgstr "主武器"
+
+#: src/es1save/run.py
+msgid "Secondary weapons"
+msgstr "副武器"
+
+#: src/es1save/run.py
+msgid "Devices"
+msgstr "装置"
+
+#: src/es1save/run.py
+msgid "Consumables"
+msgstr "消耗品"
