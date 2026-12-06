@@ -29,8 +29,11 @@ src = os.path.join(root, 'src')
 editor = Analysis(
     [os.path.join(SPECPATH, 'editor.py')],
     pathex=[src],
-    # the stylesheets are read from beside the editor's modules
-    datas=[(os.path.join(src, 'es1save', 'editor', '*.css'), os.path.join('es1save', 'editor'))],
+    # the editor reads its stylesheets and its translations from beside its modules
+    datas=[
+        (os.path.join(src, 'es1save', 'editor', '*.css'), os.path.join('es1save', 'editor')),
+        (os.path.join(src, 'es1save', 'po', '*.po*'), os.path.join('es1save', 'po')),
+    ],
     # libadwaita draws the desktop's theme as Windows has it set, light or dark and in its
     # accent colour; the editor imports it only once it has looked for it
     hiddenimports=['gi.repository.Adw'],

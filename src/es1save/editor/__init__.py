@@ -26,11 +26,12 @@ from collections.abc import Sequence
 
 from .. import __version__
 from ..gamedata import SHIP_ICONS
+from ..i18n import N_
 from .icons import find_icons
 
 APP_ID = 'de.rockfishgames.es1save.editor'
 COPYRIGHT = 'Copyright © 2026 KiasuBurger'
-LICENCE = 'Free software under the GNU General Public License, version 3 or later.'
+LICENCE = N_('Free software under the GNU General Public License, version 3 or later.')
 PAGES = (
     'pilot',
     'ships',
@@ -147,6 +148,11 @@ def main(argv: Sequence[str] | None = None) -> int:
                 'them, and then run this again.'
             )
         return 0
+    from .. import i18n
+    from .config import language
+
+    # before the editor's modules make any text
+    i18n.set_language(language())
     try:
         from .application import EditorApp
     except (ImportError, ValueError) as e:

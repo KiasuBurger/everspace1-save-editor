@@ -53,6 +53,7 @@ from typing import Any, NamedTuple
 
 from . import profile
 from .gamedata import KINDS, GameData, short_name
+from .i18n import N_, _
 from .profile import get, put
 from .savegame import Properties
 
@@ -62,13 +63,14 @@ BONUS_GEAR = 'BonusGear'
 NOT_STARTED = 'bNeedsInitWithPawnDefaults'
 MODS = 'InstalledMods'
 SEEDS = 'InstalledModSeeds'
+# the English names: N_() marks them for translation
 KIND_NAMES = {
-    'PrimaryWeapon': 'Primary weapon',
-    'SecondaryWeapon': 'Secondary weapon',
-    'Device': 'Device',
-    'Consumable': 'Consumable',
-    'Mod': 'Mod',
-    'Buff': 'Buff',
+    'PrimaryWeapon': N_('Primary weapon'),
+    'SecondaryWeapon': N_('Secondary weapon'),
+    'Device': N_('Device'),
+    'Consumable': N_('Consumable'),
+    'Mod': N_('Mod'),
+    'Buff': N_('Buff'),
 }
 MOD_LIMIT = 3  # mods on one item, which the Sentinel's Modifications perk makes 4
 EMPTY = 'None'  # the Class of an empty slot
@@ -88,10 +90,12 @@ class Slots:
 
 
 SLOTS = [
-    Slots('PrimaryWeapon', 'PrimaryWeapons', 'WeaponInfo', 'Primary Weapon Slots', 'Primary weapons', False),
-    Slots('SecondaryWeapon', 'SecondaryWeapons', 'WeaponInfo', 'Secondary Weapon Slots', 'Secondary weapons', False),
-    Slots('Device', 'Devices', 'DeviceInfo', 'Devices', 'Devices', True),
-    Slots('Consumable', 'Consumables', 'ConsumableInfo', 'Consumables', 'Consumables', True),
+    Slots('PrimaryWeapon', 'PrimaryWeapons', 'WeaponInfo', 'Primary Weapon Slots', N_('Primary weapons'), False),
+    Slots(
+        'SecondaryWeapon', 'SecondaryWeapons', 'WeaponInfo', 'Secondary Weapon Slots', N_('Secondary weapons'), False
+    ),
+    Slots('Device', 'Devices', 'DeviceInfo', 'Devices', N_('Devices'), True),
+    Slots('Consumable', 'Consumables', 'ConsumableInfo', 'Consumables', N_('Consumables'), True),
 ]
 SLOTS_BY_KIND = {s.kind: s for s in SLOTS}
 
@@ -566,8 +570,9 @@ def set_bonus_resource(props: Properties, path: str, amount: int) -> None:
 def kind_name(game: GameData, path: str) -> str:
     """The kind of an item or resource, as the editor shows it, or '' when it is not known."""
     if path in game.resources:
-        return 'Resource'
-    return KIND_NAMES.get(game.kind(path), '')
+        return _('Resource')
+    kind = KIND_NAMES.get(game.kind(path))
+    return _(kind) if kind else ''
 
 
 def set_resource(props: Properties, path: str, amount: int) -> None:

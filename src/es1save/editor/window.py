@@ -29,6 +29,7 @@ from typing import Any
 from .. import __version__, run
 from ..gamedata import GameData
 from ..gamepaths import find_save_dir
+from ..i18n import _
 from . import APP_ICON, COPYRIGHT, LICENCE, config
 from .bonus_page import BonusPage
 from .document import Document, Session
@@ -131,7 +132,7 @@ def margins(widget: Gtk.Widget, size: int) -> None:
 
 class EditorWindow(Gtk.ApplicationWindow):
     def __init__(self, app: Gtk.Application, game: GameData, icons: IconStore | None = None) -> None:
-        super().__init__(application=app, title='Everspace save editor')
+        super().__init__(application=app, title=_('Everspace save editor'))
         self.game = game
         self.icons = icons or IconStore(None)
         self.session: Session | None = None
@@ -144,23 +145,23 @@ class EditorWindow(Gtk.ApplicationWindow):
         self.set_default_size(1280, 900)
 
         header = Gtk.HeaderBar()
-        self.title_label = label('EVERSPACE SAVE EDITOR', 'title app-title', xalign=0.5)
-        self.subtitle_label = label('No saves open', 'subtitle', xalign=0.5)
+        self.title_label = label(_('EVERSPACE SAVE EDITOR'), 'title app-title', xalign=0.5)
+        self.subtitle_label = label(_('No saves open'), 'subtitle', xalign=0.5)
         titles = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, valign=Gtk.Align.CENTER)
         titles.append(self.title_label)
         titles.append(self.subtitle_label)
         header.set_title_widget(titles)
-        open_button = Gtk.Button(label='Open…')
+        open_button = Gtk.Button(label=_('Open…'))
         open_button.connect('clicked', lambda _b: self.choose_file())
         header.pack_start(open_button)
-        self.save_button = Gtk.Button(label='Save', sensitive=False)
+        self.save_button = Gtk.Button(label=_('Save'), sensitive=False)
         self.save_button.add_css_class('accent')
         self.save_button.add_css_class('suggested-action')
         self.save_button.connect('clicked', lambda _b: self.save())
         menu = Gio.Menu()
-        menu.append('Settings', 'win.settings')
-        menu.append('About', 'win.about')
-        menu_button = Gtk.MenuButton(icon_name='open-menu-symbolic', menu_model=menu, tooltip_text='Menu')
+        menu.append(_('Settings'), 'win.settings')
+        menu.append(_('About'), 'win.about')
+        menu_button = Gtk.MenuButton(icon_name='open-menu-symbolic', menu_model=menu, tooltip_text=_('Menu'))
         header.pack_end(menu_button)
         header.pack_end(self.save_button)
         self.set_titlebar(header)
@@ -173,8 +174,8 @@ class EditorWindow(Gtk.ApplicationWindow):
             self.actions[name] = action
             app.set_accels_for_action('win.' + name, [accel])
         self.actions['save'].set_enabled(False)
-        open_button.set_tooltip_text('Ctrl+O')
-        self.save_button.set_tooltip_text('Ctrl+S')
+        open_button.set_tooltip_text(_('Ctrl+O'))
+        self.save_button.set_tooltip_text(_('Ctrl+S'))
         about = Gio.SimpleAction.new('about', None)
         about.connect('activate', lambda _a, _p: self.show_about())
         self.add_action(about)
@@ -259,11 +260,11 @@ class EditorWindow(Gtk.ApplicationWindow):
         self.actions['save'].set_enabled(dirty)
         self.save_button.set_sensitive(dirty)
         if not self.session:
-            self.subtitle_label.set_label('No saves open')
+            self.subtitle_label.set_label(_('No saves open'))
             return
         changed = ', '.join(d.name for d in self.session.documents if d.dirty)
         self.subtitle_label.set_label(
-            '%s%s' % (self.session.folder, '  •  unsaved changes in %s' % changed if changed else '')
+            self.session.folder + ('  •  ' + _('unsaved changes in %s') % changed if changed else '')
         )
 
     def mark_dirty(self, doc: Document) -> None:
@@ -293,14 +294,14 @@ class EditorWindow(Gtk.ApplicationWindow):
             vexpand=True,
         )
         box.add_css_class('welcome')
-        box.append(label('EVERSPACE SAVE EDITOR', 'big', xalign=0.5))
-        box.append(label('Version %s' % __version__, 'dim', xalign=0.5, selectable=True))
-        button = Gtk.Button(label='Open the saves…', halign=Gtk.Align.CENTER)
+        box.append(label(_('EVERSPACE SAVE EDITOR'), 'big', xalign=0.5))
+        box.append(label(_('Version %s') % __version__, 'dim', xalign=0.5, selectable=True))
+        button = Gtk.Button(label=_('Open the saves…'), halign=Gtk.Align.CENTER)
         button.add_css_class('accent')
         button.add_css_class('suggested-action')
         button.connect('clicked', lambda _b: self.choose_file())
         box.append(button)
-        about = label('%s\n%s' % (COPYRIGHT, LICENCE), 'dim small', xalign=0.5)
+        about = label('%s\n%s' % (COPYRIGHT, _(LICENCE)), 'dim small', xalign=0.5)
         about.set_justify(Gtk.Justification.CENTER)
         box.append(about)
         self.page.append(box)
@@ -319,12 +320,12 @@ class EditorWindow(Gtk.ApplicationWindow):
         return find_save_dir()
 
     def choose_file(self) -> None:
-        dialog = Gtk.FileDialog(title='Open an Everspace save')
+        dialog = Gtk.FileDialog(title=_('Open an Everspace save'))
         folder = self.start_folder()
         if folder:
             dialog.set_initial_folder(Gio.File.new_for_path(folder))
         saves = Gtk.FileFilter()
-        saves.set_name('Everspace saves')
+        saves.set_name(_('Everspace saves'))
         saves.add_pattern('*.sav')
         filters = Gio.ListStore.new(Gtk.FileFilter)
         filters.append(saves)
@@ -340,7 +341,7 @@ class EditorWindow(Gtk.ApplicationWindow):
         dialog.open(self, None, done)
 
     def open_path(self, path: str, then: Callable[[], object] | None = None, remember: bool = True) -> None:
-        self.set_status('Loading %s…' % path)
+        self.set_status(_('Loading %s…') % path)
         self.set_sensitive(False)
 
         def work() -> None:
@@ -354,13 +355,13 @@ class EditorWindow(Gtk.ApplicationWindow):
         def finish(session: Session | None, error: Exception | None) -> bool:
             self.set_sensitive(True)
             if error or session is None:
-                self.set_status('Could not open %s: %s' % (path, error), error=True)
+                self.set_status(_('Could not open %(file)s: %(error)s') % {'file': path, 'error': error}, error=True)
             else:
                 self.session = session
                 self.build_sidebar()
                 self.show_page('pilot' if session.player else 'run' if session.run else HARDCORE + 'run')
                 self.update_title()
-                self.set_status('Opened %s' % ', '.join(d.path for d in session.documents))
+                self.set_status(_('Opened %s') % ', '.join(d.path for d in session.documents))
                 if remember:
                     config.update(save_directory=session.folder)
                 if then:
@@ -373,7 +374,7 @@ class EditorWindow(Gtk.ApplicationWindow):
         session = self.open_session
         if not session.dirty:
             return
-        self.set_status('Saving…')
+        self.set_status(_('Saving…'))
         self.set_sensitive(False)
 
         def work() -> None:
@@ -387,10 +388,12 @@ class EditorWindow(Gtk.ApplicationWindow):
         def finish(kept: list[str], error: Exception | None) -> bool:
             self.set_sensitive(True)
             if error:
-                self.set_status('Saving failed: %s' % error, error=True)
+                self.set_status(_('Saving failed: %s') % error, error=True)
             else:
                 self.update_title()
-                self.set_status('Saved%s' % ('  (the previous files are kept as %s)' % ', '.join(kept) if kept else ''))
+                self.set_status(
+                    _('Saved  (the previous files are kept as %s)') % ', '.join(kept) if kept else _('Saved')
+                )
                 if then:
                     then()
             return False
@@ -399,7 +402,7 @@ class EditorWindow(Gtk.ApplicationWindow):
 
     def confirm(self, message: str, detail: str, verb: str, proceed: Callable[[], object]) -> None:
         """Asks before doing something that cannot be undone. Cancel is the default."""
-        dialog = Gtk.AlertDialog(message=message, detail=detail, buttons=['Cancel', verb])
+        dialog = Gtk.AlertDialog(message=message, detail=detail, buttons=[_('Cancel'), verb])
         dialog.set_cancel_button(0)
         dialog.set_default_button(0)
 
@@ -416,7 +419,9 @@ class EditorWindow(Gtk.ApplicationWindow):
         if not self.session or not self.session.dirty:
             proceed()
             return
-        self.confirm('Discard unsaved changes?', 'The open saves have changes that are not saved.', 'Discard', proceed)
+        self.confirm(
+            _('Discard unsaved changes?'), _('The open saves have changes that are not saved.'), _('Discard'), proceed
+        )
 
     def on_close_request(self, _window: Gtk.Window) -> bool:
         if self.session and self.session.dirty:
@@ -459,7 +464,7 @@ class EditorWindow(Gtk.ApplicationWindow):
         about = Gtk.AboutDialog(
             transient_for=self,
             modal=True,
-            program_name='Everspace Save Editor',
+            program_name=_('Everspace Save Editor'),
             version=__version__,
             copyright=COPYRIGHT,
             license_type=Gtk.License.GPL_3_0,
@@ -510,24 +515,27 @@ class EditorWindow(Gtk.ApplicationWindow):
 
         if self.player:
             p = self.pilot_pages
-            self.sidebar.append(label('PILOT', 'heading'))
-            add('pilot', 'Pilot', p.show_pilot)
-            add('ships', 'Ships', p.show_ships)
-            add('perks', 'Perks', p.show_perks)
-            add('blueprints', 'Blueprints', p.show_blueprints)
-            add('glyphs', 'Glyphs and enhancements', p.show_glyphs)
+            self.sidebar.append(label(_('PILOT'), 'heading'))
+            add('pilot', _('Pilot'), p.show_pilot)
+            add('ships', _('Ships'), p.show_ships)
+            add('perks', _('Perks'), p.show_perks)
+            add('blueprints', _('Blueprints'), p.show_blueprints)
+            add('glyphs', _('Glyphs and enhancements'), p.show_glyphs)
         session = self.open_session
-        for prefix, heading, doc in (('', 'CURRENT RUN', session.run), (HARDCORE, 'HARDCORE RUN', session.hardcore)):
+        for prefix, heading, doc in (
+            ('', _('CURRENT RUN'), session.run),
+            (HARDCORE, _('HARDCORE RUN'), session.hardcore),
+        ):
             if not doc:
                 continue
             r = self.run_pages
             self.sidebar.append(label(heading, 'heading'))
-            add(prefix + 'run', 'Run', r.show_run)
+            add(prefix + 'run', _('Run'), r.show_run)
             if run.started(doc.properties):
-                add(prefix + 'loadout', 'Loadout', self.loadout_page.show, self.equipped_count(doc))
-            add(prefix + 'bonus', 'Bonus gear', self.bonus_page.show, bonus_count(doc))
+                add(prefix + 'loadout', _('Loadout'), self.loadout_page.show, self.equipped_count(doc))
+            add(prefix + 'bonus', _('Bonus gear'), self.bonus_page.show, bonus_count(doc))
             if prefix:
-                add(prefix + 'perks', 'Perks', self.pilot_pages.show_hardcore_perks)
+                add(prefix + 'perks', _('Perks'), self.pilot_pages.show_hardcore_perks)
 
     def on_nav_clicked(self, button: Gtk.ToggleButton, key: str) -> None:
         if button.get_active() and not self.busy:

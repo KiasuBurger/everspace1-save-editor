@@ -21,6 +21,7 @@ from typing import TYPE_CHECKING, Any
 
 from .. import profile, run
 from ..gamedata import KINDS, LOADOUT_NAMES, SHIP_ICONS, SHIPS, GameData, short_name
+from ..i18n import N_, _, ngettext
 from ..profile import get
 from ..savegame import Properties
 from .document import Document
@@ -31,36 +32,37 @@ if TYPE_CHECKING:
 
 VIRIDIAN = '/Game/Blueprints/Pickups/BP_PickupResourceOkkarEnergy.BP_PickupResourceOkkarEnergy_C'
 INT_MAX = 2147483647
-EDITABLE = [('DNAFragments', 'DNA fragments')]
+# the English titles: N_() marks them for translation, and _() translates them where they are shown
+EDITABLE = [('DNAFragments', N_('DNA fragments'))]
 STATS = [
-    ('NumRuns', 'Runs'),
-    ('NumWins', 'Wins'),
-    ('LifeTimeKills', 'Kills'),
-    ('MaxKills', 'Most kills in a run'),
-    ('MaxCredits', 'Most credits'),
-    ('MaxSector', 'Furthest sector'),
-    ('TotalCreditsPickedUp', 'Credits picked up'),
-    ('TotalPlayTime', 'Playing time'),
-    ('Version', 'Saved by game version'),
+    ('NumRuns', N_('Runs')),
+    ('NumWins', N_('Wins')),
+    ('LifeTimeKills', N_('Kills')),
+    ('MaxKills', N_('Most kills in a run')),
+    ('MaxCredits', N_('Most credits')),
+    ('MaxSector', N_('Furthest sector')),
+    ('TotalCreditsPickedUp', N_('Credits picked up')),
+    ('TotalPlayTime', N_('Playing time')),
+    ('Version', N_('Saved by game version')),
 ]
 KIND_TITLES = {
-    'PrimaryWeapon': 'PRIMARY WEAPONS',
-    'SecondaryWeapon': 'SECONDARY WEAPONS',
-    'Device': 'DEVICES',
-    'Consumable': 'CONSUMABLES',
-    'Mod': 'MODS',
+    'PrimaryWeapon': N_('PRIMARY WEAPONS'),
+    'SecondaryWeapon': N_('SECONDARY WEAPONS'),
+    'Device': N_('DEVICES'),
+    'Consumable': N_('CONSUMABLES'),
+    'Mod': N_('MODS'),
 }
 # The glyphs page and the enhancement slots do not show handicaps. The game never unlocks a
 # handicap, and a hardcore run offers a handicap that is locked (see FORMAT.md).
-GLYPH_TYPES = [('GLYPH', 'GLYPHS'), ('SUBROUTINE', 'SUB-ROUTINES')]
+GLYPH_TYPES = [('GLYPH', N_('GLYPHS')), ('SUBROUTINE', N_('SUB-ROUTINES'))]
 HANDICAP = 'HANDICAP'
 
 
 def duration(seconds: int) -> str:
-    return '%d h %02d min' % (seconds // 3600, seconds % 3600 // 60)
+    return _('%(hours)d h %(minutes)02d min') % {'hours': seconds // 3600, 'minutes': seconds % 3600 // 60}
 
 
-LOADOUT_NOTE = (
+LOADOUT_NOTE = N_(
     'The game gives a regular run the starting loadout that the pilot chose for the ship, when the '
     'run starts. The run save does not record the loadout, so a change has no effect on a run that '
     'started. A hardcore run always starts with loadout A.'
@@ -70,9 +72,9 @@ LOADOUT_NOTE = (
 def loadout_name(index: int, unlocked: int) -> str:
     """'Loadout B', and why it is locked if the pilot has not unlocked it. The game uses a
     locked loadout, so the editor offers it."""
-    name = 'Loadout %s' % (LOADOUT_NAMES[index] if 0 <= index < len(LOADOUT_NAMES) else index)
+    name = _('Loadout %s') % (LOADOUT_NAMES[index] if 0 <= index < len(LOADOUT_NAMES) else index)
     if index > unlocked and index < len(profile.LOADOUT_UNLOCK_SECTOR):
-        name += ' (locked: reach sector %d with this ship to unlock it)' % profile.LOADOUT_UNLOCK_SECTOR[index]
+        name += ' ' + _('(locked: reach sector %d with this ship to unlock it)') % profile.LOADOUT_UNLOCK_SECTOR[index]
     return name
 
 
@@ -122,33 +124,33 @@ class PilotPages:
 
         w = self.window
         props = self.doc.properties
-        w.start_page('PILOT')
+        w.start_page(_('PILOT'))
         grid = Gtk.Grid(column_spacing=16, row_spacing=8)
         row = 0
         with w.filling():
             if 'PlayerName' in props:
-                grid.attach(label('Name', 'key'), 0, row, 1, 1)
+                grid.attach(label(_('Name'), 'key'), 0, row, 1, 1)
                 entry = Gtk.Entry(text=get(props, 'PlayerName'), max_length=40)
                 entry.connect('changed', lambda e: self.set_value('PlayerName', e.get_text()))
                 grid.attach(entry, 1, row, 1, 1)
                 row += 1
             for key, title in EDITABLE:
                 if key in props:
-                    grid.attach(label(title, 'key'), 0, row, 1, 1)
+                    grid.attach(label(_(title), 'key'), 0, row, 1, 1)
                     grid.attach(
                         w.spin(get(props, key), 0, INT_MAX, lambda v, k=key: self.set_value(k, v)), 1, row, 1, 1
                     )
                     row += 1
-            grid.attach(label(w.game.name(VIRIDIAN) if w.game else 'Viridian Energy', 'key'), 0, row, 1, 1)
+            grid.attach(label(w.game.name(VIRIDIAN) if w.game else _('Viridian Energy'), 'key'), 0, row, 1, 1)
             amount = profile.persistent_amount(props, VIRIDIAN)
             grid.attach(w.spin(amount, 0, INT_MAX, self.set_viridian, step=10), 1, row, 1, 1)
             row += 1
         w.page.append(grid)
-        w.page.append(label('RECORDS', 'section-title'))
+        w.page.append(label(_('RECORDS'), 'section-title'))
         stats = Gtk.Grid(column_spacing=16, row_spacing=6)
         for n, (key, title) in enumerate((k, t) for k, t in STATS if k in props):
             value = get(props, key)
-            stats.attach(label(title, 'key'), 0, n, 1, 1)
+            stats.attach(label(_(title), 'key'), 0, n, 1, 1)
             stats.attach(
                 label(duration(value) if key == 'TotalPlayTime' else str(value), 'value', selectable=True), 1, n, 1, 1
             )
@@ -168,10 +170,12 @@ class PilotPages:
     def show_perks(self) -> None:
         self.show_perk_page(
             self.doc,
-            'PERKS',
-            'A level of a perk is bought in one step or in several. Setting the level clears the '
-            'steps towards the next level. A perk that is bought opens the perks after it, as in '
-            'the hangar.',
+            _('PERKS'),
+            _(
+                'A level of a perk is bought in one step or in several. Setting the level clears the '
+                'steps towards the next level. A perk that is bought opens the perks after it, as in '
+                'the hangar.'
+            ),
         )
 
     def show_hardcore_perks(self) -> None:
@@ -181,11 +185,13 @@ class PilotPages:
             raise RuntimeError('the save of the hardcore run is not open')
         self.show_perk_page(
             doc,
-            'HARDCORE PERKS',
-            "A hardcore run has its own perks. The pilot's perks do not change them. The run starts "
-            'with each perk at its hardcore level, and the ship gets its slots and values from '
-            "these perks. The page shows the perks for all ships and the perks for the run's ship. "
-            'The perks of the other ships have no effect on the run.',
+            _('HARDCORE PERKS'),
+            _(
+                "A hardcore run has its own perks. The pilot's perks do not change them. The run starts "
+                'with each perk at its hardcore level, and the ship gets its slots and values from '
+                "these perks. The page shows the perks for all ships and the perks for the run's ship. "
+                'The perks of the other ships have no effect on the run.'
+            ),
         )
 
     def perks_changed(self, refresh: bool = False) -> None:
@@ -205,20 +211,22 @@ class PilotPages:
         props = doc.properties
         all_perks = profile.perks(props, w.game)
         if not all_perks:
-            w.page.append(label('This save has no perks.', 'warning'))
+            w.page.append(label(_('This save has no perks.'), 'warning'))
             return
         if not w.game:
             w.page.append(
                 label(
-                    "The game's data is not available, so the levels of the perks are not known.", 'warning', wrap=True
+                    _("The game's data is not available, so the levels of the perks are not known."),
+                    'warning',
+                    wrap=True,
                 )
             )
         bar = Gtk.Box(spacing=8)
-        bar.append(w.button('Buy every level of every perk', self.max_perks))
+        bar.append(w.button(_('Buy every level of every perk'), self.max_perks))
         if hardcore:
-            bar.append(w.button('Reset all perks to the hardcore starting values', self.hardcore_levels))
+            bar.append(w.button(_('Reset all perks to the hardcore starting values'), self.hardcore_levels))
             spent = Gtk.Box(spacing=8, valign=Gtk.Align.CENTER)
-            spent.append(label('Credits spent on perks in this run', 'key'))
+            spent.append(label(_('Credits spent on perks in this run'), 'key'))
             with w.filling():
                 spent.append(
                     w.spin(
@@ -227,7 +235,7 @@ class PilotPages:
                 )
             bar.append(spent)
         w.page.append(bar)
-        shown = [(-1, 'ALL SHIPS')] + [(i, name.upper()) for i, name in enumerate(SHIPS)]
+        shown = [(-1, _('ALL SHIPS'))] + [(i, w.game.ship_name(i).upper()) for i in range(len(SHIPS))]
         if hardcore:
             shown = [(ship, title) for ship, title in shown if ship in (-1, run.ship(props))]
         with w.filling():
@@ -262,23 +270,23 @@ class PilotPages:
                 icon.add_css_class('locked-icon')
             grid.attach(icon, 0, n, 1, 1)
         grid.attach(name, 1, n, 1, 1)
-        unlocked = w.check('Unlocked', not perk.locked, lambda on, p=perk: self.set_locked(p, not on))
+        unlocked = w.check(_('Unlocked'), not perk.locked, lambda on, p=perk: self.set_locked(p, not on))
         unlocked.set_valign(Gtk.Align.CENTER)
         grid.attach(unlocked, 2, n, 1, 1)
         top = len(perk.levels) if perk.levels else 99
         level = Gtk.Box(spacing=6, valign=Gtk.Align.CENTER)
         level_spin = w.spin(perk.level, 0, top, lambda v, p=perk: self.set_level(p, v))
         level.append(level_spin)
-        level.append(label('of %d' % len(perk.levels) if perk.levels else '', 'dim'))
+        level.append(label(_('of %d') % len(perk.levels) if perk.levels else '', 'dim'))
         if self.perk_doc and run.hardcore(self.perk_doc.properties) and perk.definition:
-            level.append(label('(hardcore %d)' % perk.hardcore, 'dim'))
+            level.append(label(_('(hardcore %d)') % perk.hardcore, 'dim'))
         grid.attach(level, 3, n, 1, 1)
         steps_spin = None
         if perk.steps > 1:
             steps = Gtk.Box(spacing=6, valign=Gtk.Align.CENTER)
             steps_spin = w.spin(perk.sublevel, 0, perk.steps - 1, lambda v, p=perk: self.set_sublevel(p, v))
             steps.append(steps_spin)
-            steps.append(label('of %d steps' % perk.steps, 'dim'))
+            steps.append(label(ngettext('of %d step', 'of %d steps', perk.steps) % perk.steps, 'dim'))
             grid.attach(steps, 4, n, 1, 1)
         benefit = None
         if perk.definition:
@@ -331,12 +339,12 @@ class PilotPages:
         notes = []
         base = perk.value(0)
         if not texts and perk.level and base:
-            notes.append('Base %s' % profile.format_value(fmt, base))
+            notes.append(_('Base %s') % profile.format_value(fmt, base))
         if perk.level < len(perk.levels):
             after = perk.benefit(perk.level + 1)
-            notes.append('Next level: %s' % (after[-1] if texts else after[0]))
+            notes.append(_('Next level: %s') % (after[-1] if texts else after[0]))
         elif perk.levels:
-            notes.append('Last level')
+            notes.append(_('Last level'))
         if notes:
             note = label('. '.join(notes) + ('' if notes[-1].endswith('.') else '.'), 'dim', wrap=True)
             note.set_max_width_chars(48)
@@ -368,24 +376,33 @@ class PilotPages:
     def max_perks(self) -> None:
         def go() -> None:
             n = profile.max_all_perks(self.perk_props, self.window.game)
-            self.window.set_status('Bought every level of %d perks' % n)
-            if n:
-                self.perks_changed(refresh=True)
-
-        self.window.confirm('Buy every perk?', 'Every perk is unlocked and set to its last level.', 'Buy all', go)
-
-    def hardcore_levels(self) -> None:
-        def go() -> None:
-            n = profile.set_hardcore_levels(self.perk_props, self.window.game)
-            self.window.set_status('Reset %d perks to the hardcore starting values' % n)
+            self.window.set_status(ngettext('Bought every level of %d perk', 'Bought every level of %d perks', n) % n)
             if n:
                 self.perks_changed(refresh=True)
 
         self.window.confirm(
-            'Reset all perks?',
-            'Every perk is unlocked and set to the level that a hardcore run starts with. The steps '
-            'towards the next level are cleared.',
-            'Reset perks',
+            _('Buy every perk?'), _('Every perk is unlocked and set to its last level.'), _('Buy all'), go
+        )
+
+    def hardcore_levels(self) -> None:
+        def go() -> None:
+            n = profile.set_hardcore_levels(self.perk_props, self.window.game)
+            self.window.set_status(
+                ngettext(
+                    'Reset %d perk to the hardcore starting values', 'Reset %d perks to the hardcore starting values', n
+                )
+                % n
+            )
+            if n:
+                self.perks_changed(refresh=True)
+
+        self.window.confirm(
+            _('Reset all perks?'),
+            _(
+                'Every perk is unlocked and set to the level that a hardcore run starts with. The steps '
+                'towards the next level are cleared.'
+            ),
+            _('Reset perks'),
             go,
         )
 
@@ -395,12 +412,12 @@ class PilotPages:
         from .window import label
 
         w = self.window
-        w.start_page('BLUEPRINTS', 'The items the hangar can give as blueprints at the start of a run.')
+        w.start_page(_('BLUEPRINTS'), _('The items the hangar can give as blueprints at the start of a run.'))
         props = self.doc.properties
         have = set(profile.blueprints(props))
         bar = Gtk.Box(spacing=8)
-        bar.append(w.button('Unlock all', lambda: self.set_all(True)))
-        bar.append(w.button('Lock all', lambda: self.set_all(False)))
+        bar.append(w.button(_('Unlock all'), lambda: self.set_all(True)))
+        bar.append(w.button(_('Lock all'), lambda: self.set_all(False)))
         w.page.append(bar)
         offered = set(w.game.blueprints())
         with w.filling():
@@ -409,12 +426,17 @@ class PilotPages:
                 if not paths:
                     continue
                 w.page.append(
-                    label('%s  (%d of %d)' % (KIND_TITLES[kind], len(have & set(paths)), len(paths)), 'section-title')
+                    label(
+                        # TRANSLATORS: a section and how many of its things are unlocked, as in "Weapons  (3 of 20)"
+                        _('%(section)s  (%(on)d of %(all)d)')
+                        % {'section': _(KIND_TITLES[kind]), 'on': len(have & set(paths)), 'all': len(paths)},
+                        'section-title',
+                    )
                 )
                 w.page.append(self.check_grid(paths, have))
             others = sorted(have - offered)
             if others:
-                w.page.append(label('OTHERS IN THE SAVE', 'section-title'))
+                w.page.append(label(_('OTHERS IN THE SAVE'), 'section-title'))
                 w.page.append(self.check_grid(others, have))
 
     def check_grid(self, paths: list[str], have: set[str]) -> Gtk.FlowBox:
@@ -455,10 +477,13 @@ class PilotPages:
 
         w = self.window
         w.start_page(
-            'SHIPS',
-            'The game has a step that unlocks the starter perks of a ship '
-            '(UnlockStarterPerksForShip). The editor does not do that step when it unlocks a ship. '
-            'If perks of the ship stay locked, unlock them on the Perks page.\n' + LOADOUT_NOTE,
+            _('SHIPS'),
+            _(
+                'The game has a step that unlocks the starter perks of a ship '
+                '(UnlockStarterPerksForShip). The editor does not do that step when it unlocks a ship. '
+                'If perks of the ship stay locked, unlock them on the Perks page.\n'
+            )
+            + _(LOADOUT_NOTE),
         )
         props = self.doc.properties
         runs = get(props, 'RunsPerShipIndex', [])
@@ -477,7 +502,13 @@ class PilotPages:
                     grid.attach(icon, 0, row, 1, 1)
                 grid.attach(label(name, 'strong'), 1, row, 1, 1)
                 grid.attach(w.switch(unlocked, lambda on, n=i: self.set_ship(n, on)), 2, row, 1, 1)
-                grid.attach(label('%d runs' % runs[i] if i < len(runs) else '', 'dim'), 3, row, 1, 1)
+                grid.attach(
+                    label(ngettext('%d run', '%d runs', runs[i]) % runs[i] if i < len(runs) else '', 'dim'),
+                    3,
+                    row,
+                    1,
+                    1,
+                )
                 if i < len(equipment):
                     box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
                     box.set_margin_bottom(8)
@@ -503,9 +534,12 @@ class PilotPages:
         box = self.enhancement_boxes[ship]
         clear(box)
         count = profile.enhancement_slots(props, w.game, ship)
-        title = 'ENHANCEMENT SLOTS'
+        title = _('ENHANCEMENT SLOTS')
         if count is not None:
-            title += ': %d OF %d UNLOCKED' % (count, len(profile.enhancements(props, ship)))
+            title = _('ENHANCEMENT SLOTS: %(unlocked)d OF %(all)d UNLOCKED') % {
+                'unlocked': count,
+                'all': len(profile.enhancements(props, ship)),
+            }
         box.append(label(title, 'slot-label'))
         chosen = profile.enhancements(props, ship)
         for slot, glyph in enumerate(chosen):
@@ -555,7 +589,13 @@ class PilotPages:
         box = self.loadout_boxes[ship]
         clear(box)
         unlocked = profile.unlocked_loadout(props, ship)
-        box.append(label('STARTING LOADOUT: %d OF %d UNLOCKED' % (unlocked + 1, profile.LOADOUTS), 'slot-label'))
+        box.append(
+            label(
+                _('STARTING LOADOUT: %(unlocked)d OF %(all)d UNLOCKED')
+                % {'unlocked': unlocked + 1, 'all': profile.LOADOUTS},
+                'slot-label',
+            )
+        )
         selected = profile.selected_loadout(props, ship)
         choices = list(range(profile.LOADOUTS))
         names = [loadout_name(i, unlocked) for i in choices]
@@ -590,20 +630,22 @@ class PilotPages:
 
         w = self.window
         w.start_page(
-            'GLYPHS AND ENHANCEMENTS',
-            'The hangar can give a glyph that is unlocked. The page does not show the handicaps of '
-            'hardcore runs: the game does not lock or unlock them.',
+            _('GLYPHS AND ENHANCEMENTS'),
+            _(
+                'The hangar can give a glyph that is unlocked. The page does not show the handicaps of '
+                'hardcore runs: the game does not lock or unlock them.'
+            ),
         )
         entries = profile.glyphs(self.doc.properties)
         bar = Gtk.Box(spacing=8)
-        bar.append(w.button('Unlock all', lambda: self.set_all_glyphs(True)))
+        bar.append(w.button(_('Unlock all'), lambda: self.set_all_glyphs(True)))
         w.page.append(bar)
         with w.filling():
-            for kind, title in GLYPH_TYPES + [('', 'OTHERS')]:
+            for kind, title in GLYPH_TYPES + [('', N_('OTHERS'))]:
                 rows = [e for e in entries if w.game.glyph_by_id.get(e['ID']['value'], {}).get('type', '') == kind]
                 if not rows:
                     continue
-                w.page.append(label(title, 'section-title'))
+                w.page.append(label(_(title), 'section-title'))
                 grid = Gtk.Grid(column_spacing=14, row_spacing=4)
                 for n, entry in enumerate(rows):
                     glyph = w.game.glyph_by_id.get(entry['ID']['value'], {})
@@ -620,7 +662,7 @@ class PilotPages:
                         grid.attach(icon, 0, n, 1, 1)
                     grid.attach(text, 1, n, 1, 1)
                     grid.attach(
-                        w.check('Unlocked', entry['bUnlocked']['value'], lambda on, e=entry: self.set_glyph(e, on)),
+                        w.check(_('Unlocked'), entry['bUnlocked']['value'], lambda on, e=entry: self.set_glyph(e, on)),
                         2,
                         n,
                         1,

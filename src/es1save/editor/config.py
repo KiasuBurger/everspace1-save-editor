@@ -24,7 +24,8 @@ backups             False when saving keeps no copy of the file it replaces
 backup_directory    where saving keeps a copy of the file it replaces. Without it, the default
 backups_kept        how many copies of each file to keep there; without it, all of them
 theme               'game' for the game's colours (the default), or 'system' for the GTK theme
-language            the language of the game's texts, such as 'de'. Without it, the game's language.
+language            the language of the game's texts and of the editor, such as 'de'. Without it, the
+                    game's language.
 
 The command line's options win over these.
 """
@@ -34,6 +35,7 @@ import os
 import sys
 from typing import Any
 
+from .. import gamepaths, gametexts
 from .document import default_backup_dir
 
 
@@ -93,7 +95,21 @@ def backups_kept() -> int | None:
     return kept if isinstance(kept, int) and not isinstance(kept, bool) and kept > 0 else None
 
 
-def language() -> str | None:
-    """The language chosen for the game's texts, or None for the language the game uses."""
+def language_setting() -> str | None:
+    """The language chosen in the settings, or None for the language the game uses."""
     chosen = load().get('language')
     return chosen if isinstance(chosen, str) and chosen else None
+
+
+def find_game() -> str | None:
+    """The game's installation: the one chosen in the settings, or else one found."""
+    chosen = load().get('game_directory')
+    if isinstance(chosen, str) and gamepaths.game_root(chosen):
+        return gamepaths.game_root(chosen)
+    return gamepaths.find_game()
+
+
+def language() -> str:
+    """The language of the game's texts: the one chosen in the settings, else the one the
+    game uses."""
+    return language_setting() or gametexts.game_language(find_game())

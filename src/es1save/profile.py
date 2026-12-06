@@ -36,6 +36,7 @@ Nothing here touches GTK, so it can be tested without a display.
 from typing import Any
 
 from .gamedata import GameData
+from .i18n import _, ngettext
 from .savegame import Properties
 
 CLASS = 'CurrentPlayerData'
@@ -219,7 +220,7 @@ def format_value(fmt: str, value: float) -> str:
         case 'UnrealUnits':
             return _number(value / 100000) + 'km'
         case 'Level':
-            return 'Level %d' % int(value)
+            return _('Level %d') % int(value)
         case 'IntValue':
             return '%d' % int(value)
         case 'Seconds':
@@ -381,12 +382,19 @@ def enhancement_problems(props: Properties, game: GameData, ship: int, slot: int
     out = []
     state = next((g for g in glyphs(props) if g['ID']['value'] == glyph), None)
     if state is None or not state['bUnlocked']['value']:
-        out.append('The enhancement is locked.')
+        out.append(_('The enhancement is locked.'))
     if ship in game.glyph_by_id.get(glyph, {}).get('incompatible_ships', []):
-        out.append('The enhancement is not for this ship.')
+        out.append(_('The enhancement is not for this ship.'))
     count = enhancement_slots(props, game, ship)
     if count is not None and slot >= count:
-        out.append('This slot is locked. The perks unlock %d slot%s.' % (count, '' if count == 1 else 's'))
+        out.append(
+            ngettext(
+                'This slot is locked. The perks unlock %d slot.',
+                'This slot is locked. The perks unlock %d slots.',
+                count,
+            )
+            % count
+        )
     return out
 
 

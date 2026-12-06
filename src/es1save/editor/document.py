@@ -31,6 +31,7 @@ import time
 from typing import Any
 
 from .. import profile, run, savegame
+from ..i18n import _
 from ..savegame import Properties, Save
 
 PLAYER_FILE = 'CurrentPlayerSave.sav'
@@ -62,7 +63,8 @@ class Document:
         if not kind_of(save):
             found = save['header'].get('save_game_class', '')
             raise ValueError(
-                '%s is not an Everspace save (it holds %s)' % (os.path.basename(path), found or 'no save class')
+                _('%(file)s is not an Everspace save (it holds %(kind)s)')
+                % {'file': os.path.basename(path), 'kind': found or _('no save class')}
             )
         return cls(path, save)
 
@@ -128,7 +130,7 @@ class Session:
                 if doc.slot == slot:
                     setattr(session, slot, doc)
         if not session.documents:
-            raise ValueError('no Everspace saves in %s' % folder)
+            raise ValueError(_('no Everspace saves in %s') % folder)
         return session
 
     @property

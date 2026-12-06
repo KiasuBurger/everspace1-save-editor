@@ -25,6 +25,7 @@ from typing import TYPE_CHECKING
 
 from .. import attributes, profile, run
 from ..gamedata import SHIP_ICONS, short_name
+from ..i18n import N_, _, ngettext
 from ..profile import get
 from ..run import Slots
 from ..savegame import Properties
@@ -37,9 +38,9 @@ if TYPE_CHECKING:
 Key = tuple[str, int | str]  # of a tile: (the kind of the slot, its index) or ('Resource', path)
 RESOURCE = 'Resource'
 TILE = 86
-LIMIT_NOTE = (
-    'The ship of the run holds %d. The game keeps a larger amount from the save, '
-    'but the ship usually collects no more until it has less than %d.'
+LIMIT_NOTE = N_(
+    'The ship of the run holds %(limit)d. The game keeps a larger amount from the save, '
+    'but the ship usually collects no more until it has less than %(limit)d.'
 )
 
 
@@ -73,7 +74,7 @@ class Tile(Gtk.Button):
             mark.add_css_class('mark')
             mark.set_halign(Gtk.Align.START)
             mark.set_valign(Gtk.Align.START)
-            mark.set_tooltip_text('%d mods' % mods)
+            mark.set_tooltip_text(ngettext('%d mod', '%d mods', mods) % mods)
             overlay.add_overlay(mark)
         self.corner.set_label(corner)
         self.corner.set_visible(bool(corner))
@@ -172,17 +173,19 @@ class LoadoutPage:
         if any(limit is None for limit in limits.values()):
             w.page.append(
                 label(
-                    'The editor cannot tell how many slots the ship has: the perks are not open, or '
-                    'the game data does not have the slots of this ship.',
+                    _(
+                        'The editor cannot tell how many slots the ship has: the perks are not open, or '
+                        'the game data does not have the slots of this ship.'
+                    ),
                     'dim',
                     wrap=True,
                 )
             )
-        w.page.append(label('EQUIPPED', 'section-title'))
+        w.page.append(label(_('EQUIPPED'), 'section-title'))
         # one kind on each row: the Sentinel's 6 devices fill the width of the default window
         for slots in run.SLOTS:
             w.page.append(self.slot_group(slots, limits[slots.kind]))
-        w.page.append(label('RESOURCES', 'section-title'))
+        w.page.append(label(_('RESOURCES'), 'section-title'))
         w.page.append(self.resource_tiles(run.resources(self.props, w.game)))
         if self.selection not in self.tiles:
             self.selection = None
@@ -213,9 +216,9 @@ class LoadoutPage:
         entries = get(self.props, slots.key, [])
         count = run.slot_count(self.props, slots, limit)
         group = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
-        title = slots.label.upper()
+        title = _(slots.label).upper()
         if limit is not None and len(run.items(self.props, slots)) > limit:
-            title += '  (MORE ITEMS THAN SLOTS)'
+            title += '  ' + _('(MORE ITEMS THAN SLOTS)')
         group.append(label(title, 'slot-label'))
         row = Gtk.Box(spacing=6)
         key = run.amount_key(slots)
@@ -225,14 +228,14 @@ class LoadoutPage:
             extra = limit is not None and index >= limit
             if entry is None or run.is_empty(entry):
                 tile.show_empty(extra)
-                tile.set_tooltip_text('Empty slot: click to add an item')
+                tile.set_tooltip_text(_('Empty slot: click to add an item'))
             else:
                 path = entry['Class']['value']
                 info = game.equipment.get(path, {})
                 corner = str(entry[key]['value']) if key and key in entry else ''
                 mods = run.mods(entry)
                 tile.show_item(w.icons.item(game, path), game.name(path), info.get('tier', 0), len(mods), corner)
-                tip = game.name(path) + ('\nTier %d' % info['tier'] if info.get('tier') else '')
+                tip = game.name(path) + ('\n' + _('Tier %d') % info['tier'] if info.get('tier') else '')
                 tip += ''.join('\n+ ' + game.name(m) for m in mods)
                 tile.set_tooltip_text(tip)
                 if extra:
@@ -264,7 +267,9 @@ class LoadoutPage:
         clear_box(box)
         key = self.selection
         if key is None:
-            box.append(label('Select an item to see and change it.\nClick an empty slot to add one.', 'dim', wrap=True))
+            box.append(
+                label(_('Select an item to see and change it.\nClick an empty slot to add one.'), 'dim', wrap=True)
+            )
             return
         kind, where = key
         with w.filling():
@@ -285,20 +290,20 @@ class LoadoutPage:
 
         w = self.window
         amount = dict(run.resources(self.props, w.game)).get(path, 0)
-        card = self.card(path, w.game.name(path), 'Resource', 0, 60, 60)
+        card = self.card(path, w.game.name(path), _('Resource'), 0, 60, 60)
         box.append(card)
         row = Gtk.Box(spacing=10)
-        row.append(label('Amount', 'key'))
+        row.append(label(_('Amount'), 'key'))
         row.append(w.spin(amount, 0, 99999, lambda v: self.set_resource(path, v)))
         box.append(row)
         self.limit_note = None
         limit = run.resource_limit(self.props, w.game, path)
         if limit is not None:
             row = Gtk.Box(spacing=10)
-            row.append(label('Ship limit', 'key'))
+            row.append(label(_('Ship limit'), 'key'))
             row.append(label(str(limit), 'value'))
             box.append(row)
-            note = label(LIMIT_NOTE % (limit, limit), 'dim', wrap=True)
+            note = label(_(LIMIT_NOTE) % {'limit': limit}, 'dim', wrap=True)
             note.set_max_width_chars(40)
             box.append(note)
             self.limit_note = (note, limit)
@@ -320,17 +325,17 @@ class LoadoutPage:
         from .window import label
 
         w = self.window
-        box.append(label('EMPTY SLOT', 'section-title'))
-        box.append(label('%s, slot %d' % (slots.label, index + 1), 'dim'))
+        box.append(label(_('EMPTY SLOT'), 'section-title'))
+        box.append(label(_('%(slots)s, slot %(slot)d') % {'slots': _(slots.label), 'slot': index + 1}, 'dim'))
         offered = w.game.items(slots.kind)
         if not offered:
-            box.append(label("The game's data is not available, so the editor cannot offer items.", 'warning'))
+            box.append(label(_("The game's data is not available, so the editor cannot offer items."), 'warning'))
             return
         chosen = [offered[0]]
         box.append(
             w.dropdown(offered, self.names(offered), offered[0], lambda p: chosen.__setitem__(0, p), search=True)
         )
-        add = w.button('Add', lambda: self.add_item(slots, index, chosen[0]))
+        add = w.button(_('Add'), lambda: self.add_item(slots, index, chosen[0]))
         add.set_halign(Gtk.Align.START)
         box.append(add)
 
@@ -346,7 +351,7 @@ class LoadoutPage:
         grid = Gtk.Grid(column_spacing=10, row_spacing=8)
         row = 0
         if offered:
-            grid.attach(label('Item', 'key'), 0, row, 1, 1)
+            grid.attach(label(_('Item'), 'key'), 0, row, 1, 1)
             grid.attach(
                 w.dropdown(offered, self.names(offered), path, lambda p: self.replace_item(entry, p), search=True),
                 1,
@@ -357,16 +362,17 @@ class LoadoutPage:
             row += 1
         key = run.amount_key(slots)
         if key:
-            grid.attach(label('Ammo' if key == 'Ammo' else 'Amount', 'key'), 0, row, 1, 1)
+            grid.attach(label(_('Ammo') if key == 'Ammo' else _('Amount'), 'key'), 0, row, 1, 1)
             amount = Gtk.Box(spacing=8)
             amount.append(w.spin(entry[key]['value'], 0, 999, lambda v: self.set_amount(entry, key, v)))
-            amount.append(label('%d for each slot' % run.default_amount(game, path), 'dim'))
+            default = run.default_amount(game, path)
+            amount.append(label(ngettext('%d for each slot', '%d for each slot', default) % default, 'dim'))
             grid.attach(amount, 1, row, 1, 1)
         box.append(grid)
         box.append(self.attributes_box(entry))
         if run.MODS in entry:
             box.append(self.mods_box(slots, entry))
-        remove = w.button('Remove', lambda: self.remove_item(slots, entry), 'danger')
+        remove = w.button(_('Remove'), lambda: self.remove_item(slots, entry), 'danger')
         remove.set_halign(Gtk.Align.START)
         box.append(remove)
 
@@ -390,7 +396,7 @@ class LoadoutPage:
         names.append(title)
         names.append(label(kind, 'dim'))
         if tier:
-            names.append(label('TIER %d' % tier, 'tag'))
+            names.append(label(_('TIER %d') % tier, 'tag'))
         head.append(names)
         card.append(head)
         description = w.game.equipment.get(path, {}).get('description')
@@ -430,7 +436,7 @@ class LoadoutPage:
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
         if not rows:
             return box
-        box.append(label('ATTRIBUTES', 'section-title'))
+        box.append(label(_('ATTRIBUTES'), 'section-title'))
         grid = Gtk.Grid(column_spacing=16, row_spacing=3)
         grid.add_css_class('attributes')
         for n, row in enumerate(rows):
@@ -443,7 +449,7 @@ class LoadoutPage:
             grid.attach(value, 1, n, 1, 1)
         box.append(grid)
         for mod in failed:
-            box.append(label('The editor cannot calculate what %s does.' % w.game.name(mod), 'warning', wrap=True))
+            box.append(label(_('The editor cannot calculate what %s does.') % w.game.name(mod), 'warning', wrap=True))
         return box
 
     def mods_box(self, slots: Slots, entry: Properties) -> Gtk.Box:
@@ -455,7 +461,12 @@ class LoadoutPage:
         installed = run.mods(entry)
         seeds = list(entry[run.SEEDS]['value']) if run.SEEDS in entry else []
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
-        box.append(label('MODS  (%d OF %d)' % (len(installed), mod_limit), 'section-title'))
+        box.append(
+            label(
+                _('MODS  (%(installed)d OF %(limit)d)') % {'installed': len(installed), 'limit': mod_limit},
+                'section-title',
+            )
+        )
         for index, mod in enumerate(installed):
             chip = Gtk.Box(spacing=6)
             chip.add_css_class('chip')
@@ -469,7 +480,7 @@ class LoadoutPage:
                 text = '   '.join('%s %s' % (r.name, r.text) for r in effects)
                 names.append(label(text, 'mod-effect', wrap=True))
             chip.append(names)
-            remove = Gtk.Button(icon_name='window-close-symbolic', tooltip_text='Remove this mod')
+            remove = Gtk.Button(icon_name='window-close-symbolic', tooltip_text=_('Remove this mod'))
             remove.add_css_class('flat')
             remove.connect('clicked', lambda _b, i=index: self.remove_mod(entry, i))
             chip.append(remove)
@@ -481,10 +492,10 @@ class LoadoutPage:
             add.append(
                 w.dropdown(fitting, [game.name(m) for m in fitting], fitting[0], lambda m: chosen.__setitem__(0, m))
             )
-            add.append(w.button('Add mod', lambda: self.add_mod(entry, chosen[0])))
+            add.append(w.button(_('Add mod'), lambda: self.add_mod(entry, chosen[0])))
             box.append(add)
         elif not fitting and not installed:
-            box.append(label('No mods fit this item.', 'dim'))
+            box.append(label(_('No mods fit this item.'), 'dim'))
         return box
 
     def names(self, paths: list[str]) -> list[str]:
@@ -492,7 +503,7 @@ class LoadoutPage:
         out = []
         for path in paths:
             tier = game.equipment.get(path, {}).get('tier')
-            out.append('%s%s' % (game.name(path), '  (tier %d)' % tier if tier else ''))
+            out.append(game.name(path) + ('  ' + _('(tier %d)') % tier if tier else ''))
         return out
 
     # ---- changes

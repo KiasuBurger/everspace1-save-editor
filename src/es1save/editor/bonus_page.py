@@ -20,6 +20,7 @@ loadout page."""
 from collections.abc import Callable
 
 from .. import run
+from ..i18n import _, ngettext
 from ..savegame import Properties
 from .gtk import Gtk
 from .loadout_page import RESOURCE, LoadoutPage, Tile, clear_box
@@ -39,12 +40,14 @@ class BonusPage(LoadoutPage):
         w = self.window
         game = w.game
         clear_box(w.page)
-        w.page.append(label('BONUS GEAR', 'page-title'))
+        w.page.append(label(_('BONUS GEAR'), 'page-title'))
         w.page.append(
             label(
-                'The gear that the run starts with: the offer that the pilot chose on the Bonus Gear '
-                'screen, then random resources. The game reads it only for a run that has not '
-                'started yet.',
+                _(
+                    'The gear that the run starts with: the offer that the pilot chose on the Bonus Gear '
+                    'screen, then random resources. The game reads it only for a run that has not '
+                    'started yet.'
+                ),
                 'dim',
                 wrap=True,
             )
@@ -52,12 +55,18 @@ class BonusPage(LoadoutPage):
         self.tiles = {}
         limit = self.item_limit()
         items = run.bonus_items(self.props, game)
-        w.page.append(label('ITEMS', 'section-title'))
+        w.page.append(label(_('ITEMS'), 'section-title'))
         if limit is not None:
             w.page.append(
                 label(
-                    'At its level, the Bonus gear perk gives an offer of %d %s. An entry can be an item '
-                    'or a resource.' % (limit, 'entry' if limit == 1 else 'entries'),
+                    ngettext(
+                        'At its level, the Bonus gear perk gives an offer of %d entry. An entry can be an item '
+                        'or a resource.',
+                        'At its level, the Bonus gear perk gives an offer of %d entries. An entry can be an item '
+                        'or a resource.',
+                        limit,
+                    )
+                    % limit,
                     'dim',
                     wrap=True,
                 )
@@ -72,16 +81,16 @@ class BonusPage(LoadoutPage):
                 tier = game.equipment.get(path, {}).get('tier', 0)
                 amount = int(entry['Amount']['value'])
                 tile.show_item(w.icons.item(game, path), game.name(path), tier, 0, str(amount) if amount != 1 else '')
-                tile.set_tooltip_text(game.name(path) + ('\nTier %d' % tier if tier else ''))
+                tile.set_tooltip_text(game.name(path) + ('\n' + _('Tier %d') % tier if tier else ''))
                 if extra:
                     tile.add_css_class('extra')
             else:
                 tile.show_empty(extra)
-                tile.set_tooltip_text('Empty slot: click to add an item')
+                tile.set_tooltip_text(_('Empty slot: click to add an item'))
             self.tiles[tile.key] = tile
             row.append(tile)
         w.page.append(row)
-        w.page.append(label('RESOURCES', 'section-title'))
+        w.page.append(label(_('RESOURCES'), 'section-title'))
         w.page.append(self.resource_tiles(run.bonus_resources(self.props, game)))
         if self.selection not in self.tiles:
             self.selection = None
@@ -99,7 +108,9 @@ class BonusPage(LoadoutPage):
         clear_box(box)
         key = self.selection
         if key is None:
-            box.append(label('Select an item to see and change it.\nClick an empty slot to add one.', 'dim', wrap=True))
+            box.append(
+                label(_('Select an item to see and change it.\nClick an empty slot to add one.'), 'dim', wrap=True)
+            )
             return
         kind, where = key
         with w.filling():
@@ -118,9 +129,9 @@ class BonusPage(LoadoutPage):
 
         w = self.window
         amount = dict(run.bonus_resources(self.props, w.game)).get(path, 0)
-        box.append(self.card(path, w.game.name(path), 'Resource', 0, 60, 60))
+        box.append(self.card(path, w.game.name(path), _('Resource'), 0, 60, 60))
         row = Gtk.Box(spacing=10)
-        row.append(label('Amount', 'key'))
+        row.append(label(_('Amount'), 'key'))
         row.append(w.spin(amount, 0, 99999, lambda v: self.set_bonus_resource(path, v)))
         box.append(row)
 
@@ -128,15 +139,15 @@ class BonusPage(LoadoutPage):
         from .window import label
 
         w = self.window
-        box.append(label('EMPTY SLOT', 'section-title'))
-        box.append(label('Bonus item %d' % (index + 1), 'dim'))
+        box.append(label(_('EMPTY SLOT'), 'section-title'))
+        box.append(label(_('Bonus item %d') % (index + 1), 'dim'))
         offered = run.bonus_item_choices(w.game)
         if not offered:
-            box.append(label("The game's data is not available, so the editor cannot offer items.", 'warning'))
+            box.append(label(_("The game's data is not available, so the editor cannot offer items."), 'warning'))
             return
         chosen = [offered[0]]
         box.append(self.item_choice(offered, offered[0], lambda p: chosen.__setitem__(0, p)))
-        add = w.button('Add', lambda: self.put_bonus_item(index, chosen[0]))
+        add = w.button(_('Add'), lambda: self.put_bonus_item(index, chosen[0]))
         add.set_halign(Gtk.Align.START)
         box.append(add)
 
@@ -152,15 +163,16 @@ class BonusPage(LoadoutPage):
         grid = Gtk.Grid(column_spacing=10, row_spacing=8)
         offered = run.bonus_item_choices(game)
         if offered:
-            grid.attach(label('Item', 'key'), 0, 0, 1, 1)
+            grid.attach(label(_('Item'), 'key'), 0, 0, 1, 1)
             grid.attach(self.item_choice(offered, path, lambda p: self.put_bonus_item(index, p)), 1, 0, 1, 1)
-        grid.attach(label('Amount', 'key'), 0, 1, 1, 1)
+        grid.attach(label(_('Amount'), 'key'), 0, 1, 1, 1)
         amount = Gtk.Box(spacing=8)
         amount.append(w.spin(entry['Amount']['value'], 1, 999, lambda v: self.set_bonus_amount(entry, v)))
-        amount.append(label('%d for each slot' % run.default_amount(game, path), 'dim'))
+        default = run.default_amount(game, path)
+        amount.append(label(ngettext('%d for each slot', '%d for each slot', default) % default, 'dim'))
         grid.attach(amount, 1, 1, 1, 1)
         box.append(grid)
-        remove = w.button('Remove', lambda: self.remove_bonus(entry), 'danger')
+        remove = w.button(_('Remove'), lambda: self.remove_bonus(entry), 'danger')
         remove.set_halign(Gtk.Align.START)
         box.append(remove)
 

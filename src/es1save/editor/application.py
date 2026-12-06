@@ -21,9 +21,11 @@ import threading
 
 import gi
 
-from .. import gamepaths, gametexts
+from .. import gamepaths
 from ..gamedata import GameData
+from ..i18n import _
 from . import APP_ID, config, icons
+from .config import find_game, language
 from .gtk import Gdk, Gio, GLib, Gtk
 from .window import EditorWindow
 
@@ -100,14 +102,6 @@ def apply_theme() -> None:
     provider.load_from_string(stylesheet(system_theme))
 
 
-def find_game() -> str | None:
-    """The game's installation: the one chosen in the settings, or else one found."""
-    chosen = config.load().get('game_directory')
-    if isinstance(chosen, str) and gamepaths.game_root(chosen):
-        return gamepaths.game_root(chosen)
-    return gamepaths.find_game()
-
-
 class EditorApp(Gtk.Application):
     def __init__(
         self,
@@ -156,7 +150,7 @@ class EditorApp(Gtk.Application):
         game_dir = find_game()
         if not game_dir:
             if not window.game:
-                window.set_status('The game was not found: names and limits are not available.', error=True)
+                window.set_status(_('The game was not found: names and limits are not available.'), error=True)
             if callable(then):
                 then()
             return
@@ -166,7 +160,7 @@ class EditorApp(Gtk.Application):
             if callable(then):
                 then()
             return
-        window.set_status("Reading the game's data from %s…" % game_dir)
+        window.set_status(_("Reading the game's data from %s…") % game_dir)
 
         def work() -> None:
             game, icons_dir, errors = window.game, None, []
@@ -176,13 +170,13 @@ class EditorApp(Gtk.Application):
                     game.save()
                 except Exception as e:  # noqa: BLE001 (the window shows the error, and the editor works without the data)
                     game = GameData()
-                    errors.append("Could not read the game's data: %s" % e)
+                    errors.append(_("Could not read the game's data: %s") % e)
             if extract and game:
                 try:
                     icons.extract(game_dir, game.icons(), icons.cache_dir())
                     icons_dir = icons.cache_dir()
                 except Exception as e:  # noqa: BLE001 (the window shows the error, and the editor works without icons)
-                    errors.append("Could not read the game's icons: %s" % e)
+                    errors.append(_("Could not read the game's icons: %s") % e)
             GLib.idle_add(finish, game if build and game else None, icons_dir, errors)
 
         def finish(game: GameData | None, icons_dir: str | None, errors: list[str]) -> bool:
@@ -194,7 +188,7 @@ class EditorApp(Gtk.Application):
             if errors:
                 window.set_status(' '.join(errors), error=True)
             else:
-                window.set_status("Read the game's files from %s" % game_dir)
+                window.set_status(_("Read the game's files from %s") % game_dir)
             if game is not None or icons_dir:
                 window.redraw()
             if callable(then):
@@ -223,9 +217,3 @@ class EditorApp(Gtk.Application):
         texture.save_to_png(self.screenshot)
         self.quit()
         return False
-
-
-def language() -> str:
-    """The language of the game's texts: the one chosen in the settings, else the one the
-    game uses."""
-    return config.language() or gametexts.game_language(find_game())

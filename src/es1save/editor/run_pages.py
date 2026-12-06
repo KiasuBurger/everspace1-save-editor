@@ -21,6 +21,7 @@ from typing import TYPE_CHECKING
 
 from .. import run
 from ..gamedata import SHIP_ICONS, GameData, short_name
+from ..i18n import N_, _
 from ..profile import get
 from ..savegame import Properties
 from .document import Document
@@ -30,16 +31,17 @@ if TYPE_CHECKING:
     from .window import EditorWindow
 
 INT_MAX = 2147483647
-NUMBERS = [('Credits', 'Credits', 100), ('FuelAmount', 'Fuel', 10)]
-LOCATION_TIP = (
+# the English titles and notes: N_() marks them for translation, and _() translates them where they are shown
+NUMBERS = [('Credits', N_('Credits'), 100), ('FuelAmount', N_('Fuel'), 10)]
+LOCATION_TIP = N_(
     'The column of the location in the map of the sector, and the number of columns. A sector can '
     'have more than one location in a column. A path visits one location in each column, and '
     'some paths skip a column.'
 )
-RAW_WHERE = [('CurrentSystem', 'System ID'), ('CurrentLocation', 'Location ID')]
-SLOT_ADDED = 'The game added the slot. If you remove the buff, the slot stays.'
-SLOT_PENDING = 'The game adds the slot when it loads the run.'
-HANDICAP_NOTE = (
+RAW_WHERE = [('CurrentSystem', N_('System ID')), ('CurrentLocation', N_('Location ID'))]
+SLOT_ADDED = N_('The game added the slot. If you remove the buff, the slot stays.')
+SLOT_PENDING = N_('The game adds the slot when it loads the run.')
+HANDICAP_NOTE = N_(
     'The game applies only the first handicap of the list. The other handicaps are a record of the earlier '
     'handicaps of the run. A new handicap goes to the top of the list, as in the game. After system 5, no '
     'handicap is active.'
@@ -55,7 +57,7 @@ def clock(seconds: float) -> str:
 def buff_lifetime(game: GameData, path: str) -> str:
     """The lifetime of a buff as the tuning station shows it: 00:10:00, or This run."""
     total = float(game.equipment.get(path, {}).get('duration', 0))
-    return clock(total) if total else 'This run'
+    return clock(total) if total else _('This run')
 
 
 def where_rows(props: Properties) -> list[tuple[str, str]]:
@@ -66,14 +68,18 @@ def where_rows(props: Properties) -> list[tuple[str, str]]:
 
     rows = []
     if 'Difficulty' in props:
-        rows.append(('Difficulty', str(get(props, 'Difficulty')).split('::')[-1]))
+        rows.append((_('Difficulty'), str(get(props, 'Difficulty')).split('::')[-1]))
     where = run.position(props)
     if where:
-        rows += [('Sector', str(where.sector)), ('Location', '%d of %d' % (where.location, where.columns))]
+        rows += [
+            (_('Sector'), str(where.sector)),
+            # TRANSLATORS: the column of the location in the map of the sector, as in "2 of 5"
+            (_('Location'), _('%(column)d of %(columns)d') % {'column': where.location, 'columns': where.columns}),
+        ]
     else:
-        rows += [(title, str(get(props, key))) for key, title in RAW_WHERE if key in props]
+        rows += [(_(title), str(get(props, key))) for key, title in RAW_WHERE if key in props]
     if 'DurationSeconds' in props:
-        rows.append(('Playing time', duration(get(props, 'DurationSeconds'))))
+        rows.append((_('Playing time'), duration(get(props, 'DurationSeconds'))))
     return rows
 
 
@@ -107,19 +113,21 @@ class RunPages:
         props = self.props
         ship = run.ship(props)
         hardcore = run.hardcore(props)
-        w.start_page('HARDCORE RUN' if hardcore else 'CURRENT RUN')
+        w.start_page(_('HARDCORE RUN') if hardcore else _('CURRENT RUN'))
         if not run.started(props):
             w.page.append(
                 label(
-                    'This run has not started yet. The game gives the ship its equipment when the run '
-                    'starts. Until then, only the bonus gear can be changed.',
+                    _(
+                        'This run has not started yet. The game gives the ship its equipment when the run '
+                        'starts. Until then, only the bonus gear can be changed.'
+                    ),
                     'warning',
                     wrap=True,
                 )
             )
         grid = Gtk.Grid(column_spacing=16, row_spacing=8)
         row = 0
-        grid.attach(label('Ship', 'key'), 0, row, 1, 1)
+        grid.attach(label(_('Ship'), 'key'), 0, row, 1, 1)
         name = Gtk.Box(spacing=10)
         icon = w.icon_named(SHIP_ICONS[ship] if 0 <= ship < len(SHIP_ICONS) else None, 40, 40)
         if icon:
@@ -130,19 +138,19 @@ class RunPages:
         for title, text in where_rows(props):
             grid.attach(label(title, 'key'), 0, row, 1, 1)
             value = label(text, 'value', selectable=True)
-            if title == 'Location' and ' of ' in text:
-                value.set_tooltip_text(LOCATION_TIP)
+            if title == _('Location'):
+                value.set_tooltip_text(_(LOCATION_TIP))
             grid.attach(value, 1, row, 1, 1)
             row += 1
         if run.started(props):
             with w.filling():
                 for key, title, step in NUMBERS:
-                    grid.attach(label(title, 'key'), 0, row, 1, 1)
+                    grid.attach(label(_(title), 'key'), 0, row, 1, 1)
                     spin = w.spin(get(props, key, 0), 0, INT_MAX, lambda v, k=key: self.set_value(k, int(v)), step=step)
                     grid.attach(spin, 1, row, 1, 1)
                     row += 1
                 if 'PlayerHealthRatio' in props:
-                    grid.attach(label('Hull (%)', 'key'), 0, row, 1, 1)
+                    grid.attach(label(_('Hull (%)'), 'key'), 0, row, 1, 1)
                     health = w.spin(
                         get(props, 'PlayerHealthRatio') * 100,
                         1,
@@ -167,13 +175,13 @@ class RunPages:
         w = self.window
         game = w.game
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
-        box.append(label('HANDICAPS', 'section-title'))
+        box.append(label(_('HANDICAPS'), 'section-title'))
         chosen = run.handicaps(self.props)
         active = run.active_handicap(self.props)
         if not chosen:
-            box.append(label('The run has no handicaps.', 'dim'))
+            box.append(label(_('The run has no handicaps.'), 'dim'))
         elif active is None:
-            box.append(label('No handicap is active: the run is past system 5.', 'dim'))
+            box.append(label(_('No handicap is active: the run is past system 5.'), 'dim'))
         grid = Gtk.Grid(column_spacing=16, row_spacing=8)
         for row, glyph in enumerate(chosen):
             info = game.glyph_by_id.get(glyph, {})
@@ -183,7 +191,7 @@ class RunPages:
             if row == 0 and active is not None:
                 head = Gtk.Box(spacing=8)
                 head.append(title)
-                badge = label('ACTIVE', 'badge')
+                badge = label(_('ACTIVE'), 'badge')
                 badge.set_valign(Gtk.Align.CENTER)
                 head.append(badge)
                 cell.append(head)
@@ -194,7 +202,7 @@ class RunPages:
                 text.set_max_width_chars(50)
                 cell.append(text)
             grid.attach(cell, 0, row, 1, 1)
-            remove = w.button('Remove', lambda i=row: self.remove_handicap(i), 'danger')
+            remove = w.button(_('Remove'), lambda i=row: self.remove_handicap(i), 'danger')
             remove.set_valign(Gtk.Align.START)
             grid.attach(remove, 1, row, 1, 1)
         box.append(grid)
@@ -204,11 +212,11 @@ class RunPages:
             names = [game.glyph_by_id[g]['name'] for g in offered]
             add = Gtk.Box(spacing=10)
             add.append(w.dropdown(offered, names, offered[0], lambda g: picked.__setitem__(0, g), True))
-            add.append(w.button('Add handicap', lambda: self.add_handicap(picked[0])))
+            add.append(w.button(_('Add handicap'), lambda: self.add_handicap(picked[0])))
             box.append(add)
         elif not game.glyphs:
-            box.append(label("The game's data is not available, so the editor cannot offer handicaps.", 'warning'))
-        box.append(label(HANDICAP_NOTE, 'dim', wrap=True))
+            box.append(label(_("The game's data is not available, so the editor cannot offer handicaps."), 'warning'))
+        box.append(label(_(HANDICAP_NOTE), 'dim', wrap=True))
         return box
 
     def add_handicap(self, glyph: str) -> None:
@@ -227,14 +235,14 @@ class RunPages:
         w = self.window
         game = w.game
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
-        box.append(label('BUFFS (SHIP UPGRADES)', 'section-title'))
+        box.append(label(_('BUFFS (SHIP UPGRADES)'), 'section-title'))
         entries = run.buffs(self.props)
         grid = Gtk.Grid(column_spacing=16, row_spacing=8)
         if entries:
-            for col, title in enumerate(['Buff', 'Lifetime', 'Time left (s)']):
+            for col, title in enumerate([_('Buff'), _('Lifetime'), _('Time left (s)')]):
                 grid.attach(label(title, 'key'), col, 0, 1, 1)
         else:
-            box.append(label('The run has no buffs.', 'dim'))
+            box.append(label(_('The run has no buffs.'), 'dim'))
         for row, entry in enumerate(entries, 1):
             path = entry['Class']['value']
             info = game.equipment.get(path, {})
@@ -265,27 +273,27 @@ class RunPages:
                 grid.attach(spin, 2, row, 1, 1)
             elif run.SLOT_BUFFS.get(short_name(path)):
                 note = SLOT_ADDED if run.buff_installed(entry) else SLOT_PENDING
-                text = label(note, 'dim', wrap=True)
+                text = label(_(note), 'dim', wrap=True)
                 text.set_valign(Gtk.Align.START)
                 grid.attach(text, 2, row, 1, 1)
-            remove = w.button('Remove', lambda e=entry: self.remove_buff(e), 'danger')
+            remove = w.button(_('Remove'), lambda e=entry: self.remove_buff(e), 'danger')
             remove.set_valign(Gtk.Align.START)
             grid.attach(remove, 3, row, 1, 1)
         box.append(grid)
         offered = game.items('Buff')
         if not offered:
-            box.append(label("The game's data is not available, so the editor cannot offer buffs.", 'warning'))
+            box.append(label(_("The game's data is not available, so the editor cannot offer buffs."), 'warning'))
             return box
         chosen = [offered[0]]
         add = Gtk.Box(spacing=10)
         add.append(
             w.dropdown(offered, [game.name(p) for p in offered], offered[0], lambda p: chosen.__setitem__(0, p), True)
         )
-        add.append(w.button('Add buff', lambda: self.add_buff(chosen[0])))
+        add.append(w.button(_('Add buff'), lambda: self.add_buff(chosen[0])))
         box.append(add)
         box.append(
             label(
-                'The game installs a new buff when it loads the run. A timed buff starts with its full time.',
+                _('The game installs a new buff when it loads the run. A timed buff starts with its full time.'),
                 'dim',
                 wrap=True,
             )
