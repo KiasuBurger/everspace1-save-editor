@@ -135,8 +135,9 @@ jobs:
           mv es1save "$folder"
           zip -q -r "$folder.zip" "$folder"
 
-      # the release may be there already, if the tag was made by publishing one
+      # the release may be there already, if the tag was made by publishing one, or the Linux
+      # build may make it at the same moment
       - name: Attach it to the release
         run: |
-          gh release view "$TAG" > /dev/null 2>&1 || gh release create "$TAG" --title "$TAG" --generate-notes --verify-tag
+          gh release view "$TAG" > /dev/null 2>&1 || gh release create "$TAG" --title "$TAG" --generate-notes --verify-tag || gh release view "$TAG" > /dev/null
           gh release upload "$TAG" es1save-*-windows.zip --clobber

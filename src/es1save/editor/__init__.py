@@ -118,7 +118,12 @@ def app_icon(icons: str | None = None) -> str | None:
 
 
 def editor_command() -> str:
-    """The es1save-editor command of this installation, beside the program that runs."""
+    """The es1save-editor command of this installation, beside the program that runs. In an
+    AppImage it is the AppImage file, because the program is in a folder that goes away when the
+    editor stops."""
+    appimage = os.environ.get('APPIMAGE')
+    if appimage and getattr(sys, 'frozen', False):
+        return appimage
     return os.path.join(os.path.dirname(os.path.abspath(sys.argv[0])), 'es1save-editor')
 
 

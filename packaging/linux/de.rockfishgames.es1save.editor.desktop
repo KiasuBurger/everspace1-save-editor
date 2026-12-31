@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Everspace Save Editor
+Comment=Edit the pilot and the current run of an Everspace save
+Exec=es1save-editor %f
+Icon=de.rockfishgames.es1save.editor
+Terminal=false
+Categories=Game;
+StartupWMClass=de.rockfishgames.es1save.editor
+StartupNotify=true
